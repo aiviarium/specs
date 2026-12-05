@@ -13,7 +13,6 @@
 | `rookery/plugins/` | The built-in plugins, embedded in the program with their evaluated definitions |
 | `rookery/provision/ansible/` | The Ansible role an apply runs on a host, embedded in the program |
 | `recipes/rescue-install/` | Installing Ubuntu from a provider's rescue system |
-| `docs/cli.md` | The command reference, which `rookery help --markdown` writes |
 
 ## Build {#build}
 
@@ -61,4 +60,4 @@ Unit tests have a 60 s budget and must not need Postgres, Incus or Docker.
 
 ## The docs {#the_docs}
 
-These pages and the spec are in [aiviarium/specs](https://github.com/aiviarium/specs), under `rookery/docs/` and `rookery/spec/`, and `heron generate docs` builds them. The command reference, [`docs/cli.md`](https://github.com/aiviarium/rookery/blob/main/docs/cli.md), is written by `rookery help --markdown` from the program's own flags. Run `make cli-reference` from the repository root when a command or a flag changes; CI checks it.
+These pages and the spec are in [aiviarium/specs](https://github.com/aiviarium/specs), under `rookery/docs/` and `rookery/spec/`, and `heron generate docs` builds them. The [command reference](#cli) comes from the program's own flags: `rookery help --json` writes it, each release publishes it as `cli.json`, and these pages pin that file in `references.json` of aiviarium/specs.

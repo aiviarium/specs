@@ -1,5 +1,10 @@
 {
   "inputs": {
+    "rookery-cli": {
+      "url": "https://github.com/aiviarium/rookery/releases/download/v0.2.0/cli.json",
+      "sha256": "ee10fecec5ba1c90b442f0ec72b478e23578df7404b32afdf953c04560cf45f9",
+      "kind": "cli"
+    },
     "rookery-interfaces": {
       "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/README.md",
       "sha256": "a1d71277348b39159fa60ab1b8deb4d826f4605192e74c000d5c703cfeac19d3",
@@ -117,6 +122,12 @@
     }
   },
   "pages": [
+    {
+      "id": "cli",
+      "title": "Command line",
+      "out": "rookery/docs/learn/reference/cli.heron.md",
+      "input": "rookery-cli"
+    },
     {
       "id": "interfaces",
       "title": "Interfaces",
