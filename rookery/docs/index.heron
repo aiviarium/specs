@@ -51,6 +51,7 @@ site {
     area(rookery.applying)
     area(rookery.plugins)
     area(rookery.machines)
+    area(rookery.services)
     area(rookery.clients)
     area(rookery.setup)
     area(rookery.actors, rookery.system) {
