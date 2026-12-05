@@ -49,6 +49,7 @@ site {
     area(crow.messaging)
     area(crow.sources)
     area(crow.agents)
+    area(crow.desktop)
     area(crow.actors, crow.system) {
       title = "Actors and parts"
       description = "The people and agents Crow serves or who build from this spec, and the parts its rules bind."

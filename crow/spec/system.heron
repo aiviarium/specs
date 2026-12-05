@@ -26,6 +26,11 @@ system: section {
     issues, messaging and project sources.
   }}
 
+  desktop_app: part {{
+    Crow's desktop application: the shell in a window of its own, with a Sparrow hub that runs
+    on the computer and the operating-system services the window can't reach by itself.
+  }}
+
   agents_ui: part {{
     Crow's Parrot integration: the sessions, chat, composer, controls and request handling
     drawn across every machine's `parrot.agents` facet.
