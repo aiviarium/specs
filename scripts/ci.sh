@@ -47,6 +47,17 @@ for f in */spec/index.heron */docs/index.heron; do
 done
 if [ ${#trees[@]} -eq 0 ]; then echo "no packages found" >&2; exit 1; fi
 
+# The references are pages of this site (scripts/references.mjs), never
+# links into the implementations' Markdown.
+step "references"
+links=$(git grep -nE 'github\.com/aiviarium/(rookery|parrot)/blob/[^/]+/(docs|interfaces/docs)/' -- '*.heron' '*.heron.md' || true)
+if [ -n "$links" ]; then
+  echo "link the reference pages here instead:" >&2
+  echo "$links" >&2
+  exit 1
+fi
+node scripts/references.mjs --check
+
 step "workspace"
 "$heron" check .
 "$heron" lint .

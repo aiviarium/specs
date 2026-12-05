@@ -30,6 +30,6 @@ A Rookery server is one Ubuntu machine. `rookery server install` puts everything
 - [How it fits together](#learn.start.concepts): The hub, the mesh, rookeryd and the words these docs use.
 - [Install Rookery](#learn.start.install): The client, a server, or a host.
 - [Quick start](#learn.start.quick_start): From a fresh server to an applied host.
-- [Command line](https://github.com/aiviarium/rookery/blob/main/docs/cli.md): Every command and flag.
+- [Command line](#cli): Every command and flag.
 
 The [specification](#rookery.topology) states what each piece does.

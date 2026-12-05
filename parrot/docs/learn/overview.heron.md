@@ -19,7 +19,7 @@ It is for people building a client over coding agents, running the service on th
 | [ACP agents](#learn.providers.acp) | Any agent that speaks the Agent Client Protocol |
 | [On Rookery hosts](#learn.on_rookery) | The Rookery plugin that runs the service on a host |
 | [From the prototype](#learn.from_the_prototype) | Where Parrot came from, and what changed on the way |
-| [The interface](https://github.com/aiviarium/parrot/blob/main/docs/reference/interface.md) | Every method and type of `parrot.agents@1` |
+| [The interface](#interface) | Every method and type of `parrot.agents@1` |
 | [The API package](#learn.reference.api) | `@aiviarium/parrot-api`, what clients depend on |
 | [The service](#learn.reference.service) | The `parrot` command, its options and where it keeps sessions |
 | [Protocol translators](#learn.reference.agents) | `@aiviarium/parrot-agents` |

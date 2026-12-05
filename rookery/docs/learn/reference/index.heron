@@ -4,9 +4,12 @@ include(
   "./ids.heron.md",
   "./building.heron.md",
   "./not_in_this_version.heron.md",
+  "./cli.heron.md",
+  "./interfaces.heron.md",
+  "./interfaces/",
 )
 
 | `box`, the files on a server and a host, names and ids, building from source, and what is
 | missing. Every `rookery` command and flag is in the
-| [command reference](https://github.com/aiviarium/rookery/blob/main/docs/cli.md), which
-| `rookery help --markdown` writes, and `rookery help COMMAND` prints the same for one command.
+| [command reference](#cli), which
+| `rookery help --json` writes for each release, and `rookery help COMMAND` prints the same for one command.
