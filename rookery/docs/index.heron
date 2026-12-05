@@ -48,6 +48,7 @@ site {
     area(rookery.mesh)
     area(rookery.hosts)
     area(rookery.terminals)
+    area(rookery.repositories)
     area(rookery.applying)
     area(rookery.plugins)
     area(rookery.machines)
