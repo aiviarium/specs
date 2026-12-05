@@ -14,6 +14,7 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
     "./identity/",
     "./hosts/",
     "./terminals/",
+    "./repositories/",
     "./applying/",
     "./plugins/",
     "./machines/",
@@ -34,6 +35,7 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
 
   terminals: feature(terminals.terminals_that_last, terminals.programs_report_status) {}
 
+  repositories: feature(repositories.repositories_in_place) {}
   applying: feature(applying.declared_hosts) {}
 
   plugins: feature(plugins.safe_extension, actors.plugin_author) {}
