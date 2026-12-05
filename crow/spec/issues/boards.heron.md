@@ -22,11 +22,11 @@ interaction model.
 </rule>
 
 <rule id="atomic_move_and_live_watch" refs={[system.console, issues.work_tracking]}>
-<must>persist a card move's target state and manual rank order together and keep open boards and lists updated live through Rookery's issue watch stream</must>
+<must>persist a card move's target state and manual rank order together and keep open boards and lists updated live through Magpie's issue watch stream</must>
 </rule>
 
 <rule id="issue_descriptions_and_comments" refs={[system.console, issues.work_tracking]}>
-<must>edit each issue's description as an attached collaborative Rookery document, support one-level threaded Markdown comments with `@` mentions, resolve `issue://` links by key or identifier, and display the issue's field history</must>
+<must>edit each issue's description as an attached collaborative Magpie document, support one-level threaded Markdown comments with `@` mentions, resolve `issue://` links by key or identifier, and display the issue's field history</must>
 </rule>
 
 <rule id="saved_views_and_filtering" refs={[system.console, issues.work_tracking]}>

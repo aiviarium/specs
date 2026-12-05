@@ -12,11 +12,11 @@ project), with child pages nested beneath parent pages.
 </rule>
 
 <rule id="page_search" refs={[system.console, documents.collaborative_pages]}>
-<must>search pages by full text through Rookery's entity search (scoped to the current space, or across all readable spaces from personal Documents), displaying matches against already loaded titles until remote results return</must>
+<must>search pages by full text through Magpie's entity search (scoped to the current space, or across all readable spaces from personal Documents), displaying matches against already loaded titles until remote results return</must>
 </rule>
 
 <rule id="arrange_pages_in_mode_only" refs={[system.console, customisation.arrange_in_place]}>
-<must>allow dragging or reordering pages in a document tree only while explicit Arrange mode (entered via Arrange and exited via Done) is active, marking before, after and into drop targets, supporting touch drags by a grip and Alt+arrow keyboard moves, and persisting rank and parent changes to Rookery</must>
+<must>allow dragging or reordering pages in a document tree only while explicit Arrange mode (entered via Arrange and exited via Done) is active, marking before, after and into drop targets, supporting touch drags by a grip and Alt+arrow keyboard moves, and persisting rank and parent changes to Magpie</must>
 </rule>
 
 <rule id="move_to_action" refs={[system.console, documents.collaborative_pages]}>
