@@ -24,3 +24,12 @@ never over SSH.
 <rule id="update_batches" refs="system.server">
 <must>update hosts four at a time, waiting until each is back on the new build</must>
 </rule>
+
+<rule id="program_download" refs="system.server">
+<must>stream the program it holds for a system, with its SHA-256 and size first, to a caller with `use` on `rookery.release`, and answer a system it holds no program for as not found</must>
+<then>a machine fetches the server's own build and checks it before running it</then>
+</rule>
+
+<rule id="auto_update_switch" refs="system.server">
+<must>turn automatic host updates on or off when `rookery.release` is called to `setAutoUpdate`, which needs `manage`, keep the choice across restarts, and report it with the release</must>
+</rule>
