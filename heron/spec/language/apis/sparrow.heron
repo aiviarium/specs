@@ -116,6 +116,13 @@ sparrow: feature {
       example {{ with `case = camel`, `get_note` is `getNote` and `updated_at` is `updatedAt` }}
     }
 
+    method_names: rule {
+      while {{ a method's or notification's entry sets `name` }}
+      must {{ name the method by it, as it is, rather than by its call }}
+      then {{ a method whose name a call can't have, such as `import`, is written in Heron }}
+      example {{ `import_op = method(4, name = "import")` names the method of the call `import_op` `import` }}
+    }
+
     valid_facets: rule {
       must {{ build each facet as Sparrow's model lays it out, valid by its rules, with its canonical form and its facet hash, and the tree's facets together as one Sparrow `schema` document named after the first }}
     }
