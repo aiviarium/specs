@@ -4,7 +4,7 @@ Multiple windows and people edit the same document simultaneously, and disconnec
 closing a tab offline never discards work.
 
 <rule id="realtime_sync_and_presence" refs={[system.console, documents.collaborative_pages]}>
-<must>synchronise edits live with Rookery's document replica and broadcast each editor's name and caret position, displaying active collaborators as an avatar stack and named carets that clear immediately when an editor leaves</must>
+<must>synchronise edits live with Magpie's document replica and broadcast each editor's name and caret position, displaying active collaborators as an avatar stack and named carets that clear immediately when an editor leaves</must>
 </rule>
 
 <rule id="offline_never_loses_edits" refs={[system.console, documents.collaborative_pages]}>

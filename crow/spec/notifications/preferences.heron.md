@@ -8,7 +8,7 @@ notifications when Crow is in the background.
 </rule>
 
 <rule id="per_kind_mute" refs={[system.console, notifications.timely_inbox]}>
-<must>provide a mute toggle per kind in Settings and a Mute action in every notification's menu (with an Undo toast), persisting each preference on Rookery and reverting locally if saving fails</must>
+<must>provide a mute toggle per kind in Settings and a Mute action in every notification's menu (with an Undo toast), persisting each preference on Magpie and reverting locally if saving fails</must>
 </rule>
 
 <rule id="system_notifications" refs={[system.console, notifications.timely_inbox]}>

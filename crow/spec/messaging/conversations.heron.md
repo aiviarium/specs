@@ -8,7 +8,7 @@ group conversations between people.
 </rule>
 
 <rule id="message_actions_and_threads" refs={[system.console, messaging.team_conversations]}>
-<must>support posting messages, author-only editing, author or manager deletion, one-level reply threads, emoji reactions, blob attachments, `@` mentions that notify through Rookery, and read-only display for archived conversations</must>
+<must>support posting messages, author-only editing, author or manager deletion, one-level reply threads, emoji reactions, blob attachments, `@` mentions that notify through Magpie, and read-only display for archived conversations</must>
 </rule>
 
 <rule id="live_watch_and_read_state" refs={[system.console, quiet_ui]}>

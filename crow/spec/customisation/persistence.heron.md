@@ -20,8 +20,8 @@ applied by the navigation model before any shell renders it.
 </rule>
 
 <rule id="hub_client_keys" refs={[system.console, customisation.arrange_in_place]}>
-<must>persist per-person preferences on the hub under Crow's client-owned setting keys (`client.crow.*`) as opaque JSON at user, member or space scope, excluding all `client.*` keys from Rookery's Settings pages</must>
-<then>Rookery stores Crow's preferences without declaring or coupling to Crow</then>
+<must>persist per-person preferences on the hub under Crow's client-owned setting keys (`client.crow.*`) as opaque JSON at user, member or space scope, excluding all `client.*` keys from Magpie's Settings pages</must>
+<then>Magpie stores Crow's preferences without declaring or coupling to Crow</then>
 </rule>
 
 <rule id="device_fallback_and_reconciliation" refs={[system.kit, customisation.arrange_in_place]}>
