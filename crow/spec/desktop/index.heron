@@ -1,0 +1,9 @@
+include("./desktop.heron.md")
+
+| Crow's desktop application: its local hub, signing in to remote hubs, keeping sign-ins
+| sealed, reaching services on hosts and updating itself.
+
+desktop_with_local_hub: goal(measure = "A person adds a hub with a `sparrow://connect` link, signs in in the browser, and works across it and local services from one window.") {{
+  The desktop app runs a Sparrow hub on the computer, mounts the hubs a person signs in to,
+  and lets local services join, so that one window shows all of them.
+}}

@@ -20,6 +20,7 @@ crow: package(version = "0.1.0-draft", sealed = true) {
     "./messaging/",
     "./sources/",
     "./agents/",
+    "./desktop/",
     "./actors.heron",
     "./system.heron",
   )
@@ -43,6 +44,8 @@ crow: package(version = "0.1.0-draft", sealed = true) {
   sources: feature(sources.vcs_neutral_sources) {}
 
   agents: feature(agents.agent_sessions) {}
+
+  desktop: feature(desktop.desktop_with_local_hub) {}
 
   @display("Shells decide how")
   shells_decide: goal(measure = "A module contributes only semantic nodes, widgets and parts, and renders properly in both the workbench and immersive layouts.") {{
