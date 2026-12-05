@@ -4,6 +4,8 @@ include(
   "./ids.heron.md",
   "./building.heron.md",
   "./not_in_this_version.heron.md",
+  "./interfaces.heron.md",
+  "./interfaces/",
 )
 
 | `box`, the files on a server and a host, names and ids, building from source, and what is

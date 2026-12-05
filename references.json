@@ -1,0 +1,237 @@
+{
+  "inputs": {
+    "rookery-interfaces": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/README.md",
+      "sha256": "a1d71277348b39159fa60ab1b8deb4d826f4605192e74c000d5c703cfeac19d3",
+      "kind": "markdown"
+    },
+    "rookery-rookery.access@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.access@1.md",
+      "sha256": "2d89e1d1b6f439dff38ebeeecc949079940ae37be6eb846e7c1a20bd96afc85e",
+      "kind": "markdown"
+    },
+    "rookery-rookery.accounts@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.accounts@1.md",
+      "sha256": "7f0f1880083a98f92efe0d7c23afda2b814a46738406336d4334cfdd97bce72b",
+      "kind": "markdown"
+    },
+    "rookery-rookery.audit@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.audit@1.md",
+      "sha256": "54b1d793ba6a4997c60eb7fa647295358487e9fabdd4278379f1a7935fb26ac3",
+      "kind": "markdown"
+    },
+    "rookery-rookery.console@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.console@1.md",
+      "sha256": "89b3aa7b0848a0c305bfa83aa17004bfac185aa21779cb92b4da1555dbecfb35",
+      "kind": "markdown"
+    },
+    "rookery-rookery.feature@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.feature@1.md",
+      "sha256": "b31b5e3b5bdb85a109b776bb46ced4ceda82488cbc5533d554d3c1503516e58e",
+      "kind": "markdown"
+    },
+    "rookery-rookery.host@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.host@1.md",
+      "sha256": "3ea76f2096cf8b562b85731d9add3186c8174b6dcbedce990dd1b2f5b3dbef1b",
+      "kind": "markdown"
+    },
+    "rookery-rookery.hosts@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.hosts@1.md",
+      "sha256": "443d66f79b20f1fd16089ecf3ba8d7bbcdc4f3c4b8151b4dbf876045f4a75360",
+      "kind": "markdown"
+    },
+    "rookery-rookery.jobs@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.jobs@1.md",
+      "sha256": "347b3e195599331810a529ecb7c01af6bb70c82ca2a3ba9b89ddb17749f621f2",
+      "kind": "markdown"
+    },
+    "rookery-rookery.local@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.local@1.md",
+      "sha256": "c557cee10068b347ecad5124190ed4e1f2564d376b6d8ac06de474e68f932919",
+      "kind": "markdown"
+    },
+    "rookery-rookery.machines@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.machines@1.md",
+      "sha256": "e978538dfb623ad229b0e0afba32dde537c0605624cd0f5eabe97240e9f4dec4",
+      "kind": "markdown"
+    },
+    "rookery-rookery.mesh@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.mesh@1.md",
+      "sha256": "042529b02d87897ee6cdb0be0ecbc96ed717fa4ff0b564672b68e54edac84203",
+      "kind": "markdown"
+    },
+    "rookery-rookery.plugins@2": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.plugins@2.md",
+      "sha256": "7ba605a0c3868d00cd9b8d0da1c6b9f4a33c756ce7e0078f3179b5f039d3b9bb",
+      "kind": "markdown"
+    },
+    "rookery-rookery.profiles@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.profiles@1.md",
+      "sha256": "a28d5b7255411baa2134fd467b97d32306a7af40eb493882fa0fc60b8bfb0daa",
+      "kind": "markdown"
+    },
+    "rookery-rookery.provisioner@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.provisioner@1.md",
+      "sha256": "d6c55542e400ec26dc1143a1a1c9d8c09562a1a36d62f0219453d0fb77ec5de0",
+      "kind": "markdown"
+    },
+    "rookery-rookery.provisioners@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.provisioners@1.md",
+      "sha256": "a8349a0e0fc65d1cfbb75d692e03905c87e0f2aea76bb7b838b301ecf848bde7",
+      "kind": "markdown"
+    },
+    "rookery-rookery.release@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.release@1.md",
+      "sha256": "739f637e4a15b06b602e4b33a0d21a455510f0d0d1a8119c2a6a2dbe30844f89",
+      "kind": "markdown"
+    },
+    "rookery-rookery.secrets@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.secrets@1.md",
+      "sha256": "91b3063198cb84ee18be28c5fc5b4551966b8ac82c23819010d570dd60d11cc0",
+      "kind": "markdown"
+    },
+    "rookery-rookery.server@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.server@1.md",
+      "sha256": "f2e3ee88e5a860dddbe82a4d87f3932c0a7c65a2136f7e973a140625789ffb92",
+      "kind": "markdown"
+    },
+    "rookery-rookery.services@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.services@1.md",
+      "sha256": "5c8addee88a666025afbbc18e17890dbb383b0a70b5af169e91ecb9ea7de35a3",
+      "kind": "markdown"
+    },
+    "rookery-rookery.vcs@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.vcs@1.md",
+      "sha256": "31e0b81f4ab947d6fda4740a1a0c2b4f03094ec8be04cafd3c2f7f3dd550547b",
+      "kind": "markdown"
+    },
+    "rookery-rookery.web@1": {
+      "url": "https://raw.githubusercontent.com/aiviarium/rookery/a524758514a8e9e09ee6c78bc590871c5022fa1e/interfaces/docs/rookery.web@1.md",
+      "sha256": "f48a5f9624236ce96e35a92246dd5604223e1069815f41ff51f2e8a73f7571c4",
+      "kind": "markdown"
+    },
+    "parrot-interface": {
+      "url": "https://raw.githubusercontent.com/aiviarium/parrot/a3d383fa01b6aa8c6e76a4453d7ae3e129e8b7fe/docs/reference/interface.md",
+      "sha256": "295db07628289cf9a90172e8d294fecefc96c311191f9f1ac032529dc2c23a2a",
+      "kind": "markdown"
+    }
+  },
+  "pages": [
+    {
+      "id": "interfaces",
+      "title": "Interfaces",
+      "out": "rookery/docs/learn/reference/interfaces.heron.md",
+      "input": "rookery-interfaces"
+    },
+    {
+      "id": "rookery_access_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_access_v1.heron.md",
+      "input": "rookery-rookery.access@1"
+    },
+    {
+      "id": "rookery_accounts_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_accounts_v1.heron.md",
+      "input": "rookery-rookery.accounts@1"
+    },
+    {
+      "id": "rookery_audit_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_audit_v1.heron.md",
+      "input": "rookery-rookery.audit@1"
+    },
+    {
+      "id": "rookery_console_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_console_v1.heron.md",
+      "input": "rookery-rookery.console@1"
+    },
+    {
+      "id": "rookery_feature_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_feature_v1.heron.md",
+      "input": "rookery-rookery.feature@1"
+    },
+    {
+      "id": "rookery_host_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_host_v1.heron.md",
+      "input": "rookery-rookery.host@1"
+    },
+    {
+      "id": "rookery_hosts_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_hosts_v1.heron.md",
+      "input": "rookery-rookery.hosts@1"
+    },
+    {
+      "id": "rookery_jobs_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_jobs_v1.heron.md",
+      "input": "rookery-rookery.jobs@1"
+    },
+    {
+      "id": "rookery_local_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_local_v1.heron.md",
+      "input": "rookery-rookery.local@1"
+    },
+    {
+      "id": "rookery_machines_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_machines_v1.heron.md",
+      "input": "rookery-rookery.machines@1"
+    },
+    {
+      "id": "rookery_mesh_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_mesh_v1.heron.md",
+      "input": "rookery-rookery.mesh@1"
+    },
+    {
+      "id": "rookery_plugins_v2",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_plugins_v2.heron.md",
+      "input": "rookery-rookery.plugins@2"
+    },
+    {
+      "id": "rookery_profiles_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_profiles_v1.heron.md",
+      "input": "rookery-rookery.profiles@1"
+    },
+    {
+      "id": "rookery_provisioner_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_provisioner_v1.heron.md",
+      "input": "rookery-rookery.provisioner@1"
+    },
+    {
+      "id": "rookery_provisioners_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_provisioners_v1.heron.md",
+      "input": "rookery-rookery.provisioners@1"
+    },
+    {
+      "id": "rookery_release_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_release_v1.heron.md",
+      "input": "rookery-rookery.release@1"
+    },
+    {
+      "id": "rookery_secrets_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_secrets_v1.heron.md",
+      "input": "rookery-rookery.secrets@1"
+    },
+    {
+      "id": "rookery_server_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_server_v1.heron.md",
+      "input": "rookery-rookery.server@1"
+    },
+    {
+      "id": "rookery_services_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_services_v1.heron.md",
+      "input": "rookery-rookery.services@1"
+    },
+    {
+      "id": "rookery_vcs_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_vcs_v1.heron.md",
+      "input": "rookery-rookery.vcs@1"
+    },
+    {
+      "id": "rookery_web_v1",
+      "out": "rookery/docs/learn/reference/interfaces/rookery_web_v1.heron.md",
+      "input": "rookery-rookery.web@1"
+    },
+    {
+      "id": "interface",
+      "out": "parrot/docs/learn/reference/interface.heron.md",
+      "input": "parrot-interface"
+    }
+  ]
+}
