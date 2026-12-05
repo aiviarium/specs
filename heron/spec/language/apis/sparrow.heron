@@ -129,6 +129,13 @@ sparrow: feature {
       must {{ write an `annotation(key, value)` statement into the annotations of the facet, or of the entry whose body holds it, and a `method_annotation(key, value)` into every method's }}
       example {{ `method_annotation("sparrow.level", "manage")` gives each method of the hub-admin facet that annotation }}
     }
+
+    doc_annotations: rule {
+      while {{ a facet or interface sets `doc_key` }}
+      must {{ write the doc comment of each of its services, methods, types, fields, [tombstones](#language.apis.sparrow.tombstone) included, union variants and sigils, an enum value's for its sigil, into that one's annotations under that key, as plain text with each backslash escape written as the character it escapes, and leave out those without one }}
+      then {{ an interface whose documents hold their docs as annotations, as one built some other way may, is written in Heron with the same bytes and hash }}
+      example {{ with `doc_key = "doc"`, `/// One job of user:\<sub>.` above the call `get` gives the method the annotation `"doc": "One job of user:<sub>."` }}
+    }
   }
 
   interfaces: section {
@@ -196,6 +203,7 @@ sparrow: feature {
     | | `Float`, `f32`                 | `float64`, `float32`                      |
     | | `Timestamp`, `Duration`        | `timestamp`, `int` milliseconds           |
     | | `Uuid`, `sparrow.Symbol`       | `uuid`, `symbol`                          |
+    | | `sparrow.ByteStream` a field   | a byte stream, `[4]`, as a byte token     |
     | | `Any`, `Object`                | `dynamic`, `map<string, dynamic>`         |
     | | `List(T)`, `Set(T)`            | `list<T>`                                 |
     | | `Map(K, V)`                    | `map<K, V>`                               |
