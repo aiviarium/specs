@@ -17,6 +17,7 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
     "./applying/",
     "./plugins/",
     "./machines/",
+    "./services/",
     "./hub/",
     "./clients/",
     "./setup/",
@@ -39,6 +40,7 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
   plugins: feature(plugins.safe_extension, actors.plugin_author) {}
 
   machines: feature(machines.machines_on_demand) {}
+  services: feature(services.services_on_hosts) {}
 
   hub: feature(hub.owned_hub) {}
 
