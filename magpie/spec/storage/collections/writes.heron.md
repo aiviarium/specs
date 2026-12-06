@@ -25,7 +25,7 @@ kept per acting principal for 24 hours.
 
 <term id="field_op" aliases={["field op", "field ops"]}>
 A change to one field that needs no old value from the caller: `increment` a number, `append`
-to a list, `removeValue` from a list, or `unset`.
+to a list, `removeValue` from a list, `place` an order field, `max` a number or instant, or `unset`.
 </term>
 
 ## Access {#access}
@@ -69,12 +69,29 @@ to a list, `removeValue` from a list, or `unset`.
 <then>a key such as `LP-12` is unique, and a write that fails takes no number</then>
 </rule>
 
+<rule id="sequence_per_group" refs="system.backend">
+<must>number a sequence field per the value of the field its declaration names as its [group](#storage.collections.schema.group), one more for each row that commits in that group, never reusing a number, also after a purge, and give rows of one group their numbers in the order they commit</must>
+<then>each group counts from 1 on its own, and a failed write takes no number</then>
+</rule>
+
 <rule id="log_numbers" refs="system.backend">
 <must>give each row of a [log](#storage.collections.schema.log) a `seq` higher than any its collection gave before</must>
 </rule>
 
 <rule id="log_appends_only" refs="system.backend">
 <must>refuse an update or an upsert of a row of a [log](#storage.collections.schema.log) as [invalid](#storage.backend.outcomes.invalid)</must>
+</rule>
+
+## Order {#ordering}
+
+<rule id="place_between" refs="system.backend">
+<must>place a row of a collection with an order field after, before or between rows of the same [group](#storage.collections.schema.group) under one lock of the group, give it a key between their keys, leave every other row where it is in the order, and refuse a row of another group as [invalid](#storage.backend.outcomes.invalid)</must>
+</rule>
+
+<rule id="order_rekey" refs="system.backend">
+<when>a key between two neighbours would pass 64 bytes</when>
+<may>give the whole group fresh evenly spaced keys in the same write, keeping their order, and place the row among them</may>
+<then>keys compare bytewise, and the order of every row of the group is what it was</then>
 </rule>
 
 ## Updates {#updates}
@@ -94,6 +111,10 @@ to a list, `removeValue` from a list, or `unset`.
 <rule id="revision_check" refs="system.backend">
 <while>a write names the revision it expects</while>
 <must>refuse it as [conflict](#storage.backend.outcomes.conflict) unless the row is at that [revision](#storage.collections.writes.revision) when the write commits</must>
+</rule>
+
+<rule id="watermark_rises" refs="system.backend">
+<must>apply the `max` [field op](#storage.collections.writes.field_op) to a number or `datetime` field by keeping the greater of its value and the one the write gives, so it only moves forward whatever order writes commit in</must>
 </rule>
 
 <rule id="enum_transitions" refs="system.backend">
@@ -134,6 +155,26 @@ to a list, `removeValue` from a list, or `unset`.
 
 <rule id="restore" refs="system.backend">
 <must>take a restored row out of the [trash](#storage.collections.writes.trash), clearing its `deletedAt` and raising its revision, and answer the restore of a row outside the trash with the row unchanged</must>
+</rule>
+
+## References {#references}
+
+<rule id="references_exist" refs="system.backend">
+<must>refuse as [not found](#storage.backend.outcomes.not_found) a write whose reference field names a row that is not in the collection it points at, or is in the trash, checked in the same transaction as the write</must>
+</rule>
+
+<rule id="references_follow" refs="system.backend">
+<when>a row is removed for good, by a purge or a delete of a collection without a trash</when>
+<must>remove the rows that reference it as cascade, clear the field as set null, or, as restrict, refuse the removal as [conflict](#storage.backend.outcomes.conflict), naming how many rows still refer to it, in the same write</must>
+</rule>
+
+<rule id="tree_acyclic" refs="system.backend">
+<must>refuse as [invalid](#storage.backend.outcomes.invalid) a write of a tree field that makes a row its own ancestor, also when two moves run at the same time</must>
+</rule>
+
+<rule id="tree_moves_with" refs="system.backend">
+<when>a row's tree field changes</when>
+<must>set the field its declaration names as `movesWith` on every row under it to the moved row's value of that field, in the same write</must>
 </rule>
 
 ## History {#history}

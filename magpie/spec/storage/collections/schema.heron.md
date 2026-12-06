@@ -20,6 +20,11 @@ A collection of kind `log`: rows that are only appended, numbered in order, and 
 they are older than the collection's retention.
 </term>
 
+<term id="group">
+The rows of one collection that share a value of one field, such as the messages of one
+conversation: what a sequence field numbers and an order field sorts within.
+</term>
+
 <term id="system_fields" aliases={["system fields"]}>
 The fields every row has besides its declared ones: `id`, `spaceId` or `userId` by its scope,
 `createdAt` and `createdBy`, and, in a collection that isn't a [log](#storage.collections.schema.log),
@@ -39,17 +44,18 @@ The fields every row has besides its declared ones: `id`, `spaceId` or `userId` 
 | `datetime` | an instant, kept in UTC to the microsecond                         | as an instant                  |
 | `ref`      | an entity URI, `scheme://id`                                       | as the URI                     |
 | `refs`     | a list of entity URIs, each once                                   | `contains` only                |
-| `sequence` | a number the backend gives                                         | numerically                    |
+| `sequence` | a number the backend gives, per its scope or the group it names    | numerically                    |
+| `order`    | a key that sorts between two others, compared bytewise, at most 64 bytes, unique in its group, the collection when it names none | by bytes |
 | `bytes`    | bytes, at most `maxBytes`, 1 MiB by default                        | null or not                    |
 | `blob`     | a blob's id                                                        | as text                        |
 | `vector`   | a list of as many numbers as its dimensions, 1 to 16000            | null or not                    |
 
 <rule id="declaration_checked" refs="system.backend">
-<must>refuse as [invalid](#storage.backend.outcomes.invalid) a declaration with a collection declared twice, more than 200 fields, a field named as a [system field](#storage.collections.schema.system_fields), `and`, `or` or `not`, or starting with `_`, a field name that isn't letters, digits and `_` starting with a letter within 63 characters, or an index or unique set that names no field</must>
+<must>refuse as [invalid](#storage.backend.outcomes.invalid) a declaration with a collection declared twice, more than 200 fields, a field named as a [system field](#storage.collections.schema.system_fields), `and`, `or` or `not`, or starting with `_`, a field name that isn't letters, digits and `_` starting with a letter within 63 characters, an index or unique set that names no field, or a reference field that names a collection of another app</must>
 </rule>
 
 <rule id="field_options" refs="system.backend">
-<must>hold each field to the options its declaration gives: `required`, `default`, `min` and `max` for numbers, `minLength` and `maxLength` in characters and `pattern` for text, the values of an `enum`, `maxBytes` for bytes, the dimensions of a vector, and `to`, the scheme a `ref` or `refs` field points at</must>
+<must>hold each field to the options its declaration gives: `required`, `default`, `min` and `max` for numbers, `minLength` and `maxLength` in characters and `pattern` for text, the values of an `enum`, `maxBytes` for bytes, the dimensions of a vector, `to`, the scheme a `ref` or `refs` field points at, `group` for a `sequence` or `order` field, `collection` and `onDelete` for a `ref`, and `tree`, with `movesWith`, the field a subtree move sets, for a `ref` to its own collection</must>
 </rule>
 
 <rule id="search_on_text" refs="system.backend">
@@ -79,7 +85,7 @@ The fields every row has besides its declared ones: `id`, `spaceId` or `userId` 
 </rule>
 
 <rule id="other_changes_need_steps" refs="system.backend">
-<must>refuse as [failed precondition](#storage.backend.outcomes.failed_precondition), applying nothing, a declaration that removes a collection or a field, changes a field's type, a collection's scope, kind or entity scheme, turns its trash off, removes enum values, changes a vector's dimensions, a reference's scheme or a sequence's scope, or adds a sequence field, and name every such difference</must>
+<must>refuse as [failed precondition](#storage.backend.outcomes.failed_precondition), applying nothing, a declaration that removes a collection or a field, changes a field's type, a collection's scope, kind or entity scheme, turns its trash off, removes enum values, changes a vector's dimensions, a reference's scheme or collection, a sequence's scope or group, or adds a sequence field, and name every such difference</must>
 </rule>
 
 <rule id="unique_against_rows" refs="system.backend">

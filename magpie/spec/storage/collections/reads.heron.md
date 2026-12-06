@@ -100,6 +100,10 @@ A longest run of Unicode letters and digits in a text, compared after case foldi
 <must>include with a page, when asked, the rows its reference fields point at in the entity collections of their schemes, at most 500 per field, as far as the caller may read them</must>
 </rule>
 
+<rule id="tree_walk" refs="system.backend">
+<must>answer the ancestors of a row to its root and its descendants to a depth, in the order of the tree, at most 500 rows per page</must>
+</rule>
+
 <rule id="select_fields" refs="system.backend">
 <must>answer only the fields a query selects, besides the system fields, and refuse an unknown one as [invalid](#storage.backend.outcomes.invalid)</must>
 </rule>
@@ -110,6 +114,11 @@ A longest run of Unicode letters and digits in a text, compared after case foldi
 
 <rule id="aggregates" refs="system.backend">
 <must>compute `count`, `sum`, `avg`, `min` and `max` over the rows a query matches, grouped by the fields it names, in at most 1000 groups</must>
+</rule>
+
+<rule id="aggregate_against_row" refs="system.backend">
+<must>let an aggregate join the row each row references by one ref field, at most one hop, compare a field of each row with one of that row's by `eq`, `lt`, `lte`, `gt` or `gte`, and group by that row</must>
+<then>a count per referenced row is one read</then>
 </rule>
 
 <rule id="magpie_data_rows_methods" refs="system.server">
