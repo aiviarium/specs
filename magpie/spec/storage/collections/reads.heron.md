@@ -117,7 +117,7 @@ A longest run of Unicode letters and digits in a text, compared after case foldi
 </rule>
 
 <rule id="aggregate_against_row" refs="system.backend">
-<must>let an aggregate join the row each row references by one ref field, at most one hop, compare a field with that row's by `&gt;`, `&gt;=`, `&lt;`, `&lt;=` or `=`, and group by that row</must>
+<must>let an aggregate join the row each row references by one ref field, at most one hop, compare a field of each row with one of that row's by `eq`, `lt`, `lte`, `gt` or `gte`, and group by that row</must>
 <then>a count per referenced row is one read</then>
 </rule>
 

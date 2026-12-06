@@ -25,7 +25,7 @@ kept per acting principal for 24 hours.
 
 <term id="field_op" aliases={["field op", "field ops"]}>
 A change to one field that needs no old value from the caller: `increment` a number, `append`
-to a list, `removeValue` from a list, `place` an order field, `max` a watermark, or `unset`.
+to a list, `removeValue` from a list, `place` an order field, `max` a number or instant, or `unset`.
 </term>
 
 ## Access {#access}
@@ -114,7 +114,7 @@ to a list, `removeValue` from a list, `place` an order field, `max` a watermark,
 </rule>
 
 <rule id="watermark_rises" refs="system.backend">
-<must>keep a watermark field at the greater of its value and the one a write gives, so it only moves forward whatever order writes commit in</must>
+<must>apply the `max` [field op](#storage.collections.writes.field_op) to a number or `datetime` field by keeping the greater of its value and the one the write gives, so it only moves forward whatever order writes commit in</must>
 </rule>
 
 <rule id="enum_transitions" refs="system.backend">
@@ -160,7 +160,7 @@ to a list, `removeValue` from a list, `place` an order field, `max` a watermark,
 ## References {#references}
 
 <rule id="references_exist" refs="system.backend">
-<must>refuse as [not found](#storage.backend.outcomes.not_found) a write whose reference field names a row that is not in the collection it points at, or is in the trash, in the same write</must>
+<must>refuse as [not found](#storage.backend.outcomes.not_found) a write whose reference field names a row that is not in the collection it points at, or is in the trash, checked in the same transaction as the write</must>
 </rule>
 
 <rule id="references_follow" refs="system.backend">
@@ -174,7 +174,7 @@ to a list, `removeValue` from a list, `place` an order field, `max` a watermark,
 
 <rule id="tree_moves_with" refs="system.backend">
 <when>a row's tree field changes</when>
-<must>set the field the declaration names on every row under it in the same write</must>
+<must>set the field its declaration names as `movesWith` on every row under it to the moved row's value of that field, in the same write</must>
 </rule>
 
 ## History {#history}
