@@ -175,6 +175,8 @@ sessions and live conversations.
 
 <rule id="cli_handoff" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer, for an idle Claude Code or Codex session, to continue it in its own CLI in a new terminal of the session, resumed on the same conversation, and show above the composer while that terminal runs</must>
+</rule>
+
 <rule id="terminal_split" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>split a session's Terminal tab into two terminals side by side, choosing a tab into the focused one</must>
 </rule>
