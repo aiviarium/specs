@@ -172,3 +172,7 @@ sessions and live conversations.
 <rule id="session_worktree" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>when a checkout's provider advertises branches or worktrees, offer to start a session on a new branch with `WorkingCopy.createBranch` or in a new worktree with `WorkingCopy.addWorktree`; the worktree's folder defaults beside the checkout and is named for the branch, the person can type another absolute path, and the session starts in the worktree so the original checkout is left as it was</must>
 </rule>
+
+<rule id="loading_skeletons" refs={[system.agents_ui]}>
+<must>show the sessions list, a chat's transcript and the inspector's Changes and Files tabs as skeletons of their layout while their first data loads</must>
+</rule>
