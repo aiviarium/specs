@@ -20,6 +20,10 @@ sessions and live conversations.
 <must>keep the sessions list live across machines via a reconnecting watch, mark only sessions that are active or waiting on a person (leaving idle sessions unmarked), and offer Rename, Stop and Remove in each session's menu</must>
 </rule>
 
+<rule id="chat_inspector" refs={[system.agents_ui, quiet_ui]}>
+<must>draw a session's chat beside an inspector with Changes, Files and Terminal tabs when the host offers a checkout, version control and terminals, where Changes lists the working copy's files against HEAD with their kind and added and removed counts, reloading when a turn ends and on Refresh, Files lazily lists the checkout's folders and shows a chosen file read-only with a way to open it in the editor, and Terminal joins the session's terminal, and offer a page action that toggles the inspector</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>

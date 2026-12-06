@@ -11,6 +11,7 @@ crow: package(version = "0.1.0-draft", sealed = true) {
   include(
     "./principles.heron.md",
     "./navigation/",
+    "./inspector.heron.md",
     "./customisation/",
     "./widgets/",
     "./console/",
