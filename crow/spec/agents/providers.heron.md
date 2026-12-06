@@ -46,3 +46,24 @@ session uses, all from the machine's Parrot service and the agents it reports.
 <rule id="host_agents_edit" refs={[system.agents_ui, quiet_ui]}>
 <must>add an agent by adding it to the `parrot/agents` feature's configuration in the host's profile, checking the draft with `Profiles.check` and saving it with `Profiles.put`, remove one the same way after confirmation, apply the new revision with `rookery.hosts` `apply`, and offer Start a session for a ready agent, Sign in or Sign out through the provider methods, and Install for an enabled agent the service reports missing; only a caller with `manage` changes the list, and a managed host takes no agents</must>
 </rule>
+
+## Agent settings {#agent_settings}
+
+<rule id="agent_defaults_page" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer an Agents settings page that picks a machine, one of its ready agents and a level, the machine or a project folder, and sets that level's model, effort and mode with `Defaults.set`, each offering to inherit and saying what it inherits and from where: a parent project, the machine, or the agent's own default</must>
+<then>a person sees where a new session's model comes from before starting one, and a change keeps the level's other fields and the agent's own options</then>
+</rule>
+
+<rule id="instruction_files_list" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>list, for a project folder and an agent with the instructions feature, the files `Providers.instructions` names, grouped as rules, skills, commands and agents in the order given, each with its scope, its path to copy, and whether it exists yet</must>
+</rule>
+
+<rule id="model_favourites" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>keep a person's favourite and hidden models per agent in the hub preference `client.crow.parrot.models`, list favourites first where a new session picks a model, and leave hidden ones out unless one is the value already chosen</must>
+<then>hiding every model hides none</then>
+</rule>
+
+<rule id="start_resolved_defaults" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>begin the model, effort and mode in the start dialog with `Defaults.resolve` for the chosen machine, agent and folder, ahead of the last choice, and keep a field the person changed in the dialog, saying beside a field when its value is a project's or the machine's default</must>
+<then>without the method, or when it fails, the dialog begins as before</then>
+</rule>
