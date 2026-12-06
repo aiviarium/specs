@@ -25,6 +25,10 @@ sessions and live conversations.
 <must>offer starter prompts under an empty first message in the start dialog, each filling the message when chosen without starting the session</must>
 </rule>
 
+<rule id="start_custom_model" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>accept a model id the provider doesn't list in the start dialog, sending it as typed and saying it isn't in the provider's list</must>
+</rule>
+
 <rule id="agent_switcher" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>open a switcher on Mod+J listing agent sessions in attention order (needs you, failed, working, unread, then newest) under Needs you, Working and Recent, at most 30, and open one with Enter or Mod+1 to Mod+9</must>
 </rule>
