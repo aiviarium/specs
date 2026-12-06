@@ -33,3 +33,7 @@ A dotted identifier naming a category of notification, such as `magpie.mention` 
 <rule id="live_inbox" refs="system.server">
 <must>stream new notifications to a person's watch as they arrive until the caller ends the call</must>
 </rule>
+
+<rule id="magpie_notify_notify_methods" refs="system.server">
+<must>offer each `Notify` method of `magpie.notify` as its declaration gives it: `answer` at `use` gives one of a notification's answers, once; `list` at `use` answers the caller's notifications, newest first, and how many are unread; `mark_read` at `use` marks some of the caller's notifications read, or all of them, and answers how many changed; `preferences` at `use` answers the caller's preferences; `send` at `use` puts a notification in a person's inbox, unless they muted its kind; `set_preference` at `use` mutes a kind for the caller, or hears it again; `watch` at `use` answers the caller's new notifications as they come, until the caller ends the call</must>
+</rule>

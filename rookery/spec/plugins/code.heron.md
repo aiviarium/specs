@@ -70,3 +70,7 @@
 <rule id="exthost_unhandle" refs="system.plugin_runtime">
 <must>stop running the jobs of a kind the token's plugin handles, leaving its queued jobs waiting, when the extension host asks with `unhandle` on `rookery.exthost`, and treat a kind it does not handle as done</must>
 </rule>
+
+<rule id="rookery_plugin_sandbox_methods" refs="system.plugin_runtime">
+<must>offer each `Sandbox` method of `rookery.plugin` as its declaration gives it: `evaluate` at `use` evaluates plugin.ts and answers its definition, with the platform parts it still declares; `migrate` at `use` calls plugin.ts's migrate on a feature's config value and answers the new value</must>
+</rule>

@@ -25,3 +25,7 @@ everyone.
 <rule id="events_after_commit" refs="system.server">
 <must>send an event about a write only once the write has committed</must>
 </rule>
+
+<rule id="magpie_events_events_methods" refs="system.server">
+<must>offer each `Events` method of `magpie.events` as its declaration gives it: `publish` at `use` sends an event to those subscribed now; `subscribe` at `use` answers events by name as they are sent, those the caller may receive, until the caller ends the call</must>
+</rule>

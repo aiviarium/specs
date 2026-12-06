@@ -38,3 +38,7 @@ its own.
 <rule id="current_space" refs="system.client">
 <must>carry the space it works in with every call it makes for a person, so services and apps resolve settings and access there</must>
 </rule>
+
+<rule id="magpie_spaces_spaces_methods" refs="system.server">
+<must>offer each `Spaces` method of `magpie.spaces` as its declaration gives it: `create` at `use` makes a space owned by the caller; `get` at `use` answers one space, with the caller's level on it; `kinds` at `use` answers the kinds of space apps contribute; `list` at `use` answers the spaces the caller may view, their personal space first; `update` at `use` changes a space, or moves it</must>
+</rule>

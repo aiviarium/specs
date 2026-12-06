@@ -63,3 +63,7 @@ applied.
 <rule id="feature_service_lifecycle" refs="system.host_daemon">
 <must>start each [feature service](#applying.features.feature_service) after a successful apply and on daemon restart, withdraw its facets and restart it with backoff from 1 second up to 1 minute when it exits, restart it when an apply changes its command, account, facets, the feature's config or the plugin version, and stop its process group with `SIGTERM` then `SIGKILL` after 5 seconds when the feature is no longer applied or the daemon stops</must>
 </rule>
+
+<rule id="rookery_feature_feature_methods" refs="system.host_daemon">
+<must>offer each `Feature` method of `rookery.feature` as its declaration gives it: `state` at `use` answers what the host's last apply made of the feature</must>
+</rule>

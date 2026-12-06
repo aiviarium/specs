@@ -159,3 +159,11 @@ expires.
 <while>the store can't be reached</while>
 <must>answer the sign-in pages with 503, while tokens already issued keep working until they expire</must>
 </rule>
+
+<rule id="magpie_accounts_accounts_methods" refs="system.server">
+<must>offer each `Accounts` method of `magpie.accounts` as its declaration gives it: `get` at `manage` answers one account; `invite` at `manage` makes an account, inactive until the link it answers is used; `list` at `manage` answers the accounts, oldest first; `remove` at `manage` removes an account with its ways to sign in and its sessions; `reset_sign_in` at `manage` ends an account's sessions and refresh tokens and answers a link, lasting 24 hours, that replaces its ways to sign in; `set_active` at `manage` lets an account sign in, or stops it and ends its sessions and refresh tokens; `set_role` at `manage` changes an account's role; `unlock` at `manage` ends a pause of password sign-in after failed attempts</must>
+</rule>
+
+<rule id="magpie_accounts_me_methods" refs="system.server">
+<must>offer each `Me` method of `magpie.accounts` as its declaration gives it: `add_credential_link` at `use` answers a link that adds a passkey or password to the caller's account; `credentials` at `use` answers the caller's ways to sign in; `remove_credential` at `use` removes one of the caller's ways to sign in</must>
+</rule>

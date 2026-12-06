@@ -57,3 +57,7 @@ the blocks after it are shown.
 <rule id="rich_blocks" refs="system.server">
 <must>preserve entity mentions, callouts, task lists, tables and [toggle](#services.documents.toggle) blocks when converting between Markdown and structured content</must>
 </rule>
+
+<rule id="magpie_documents_documents_methods" refs="system.server">
+<must>offer each `Documents` method of `magpie.documents` as its declaration gives it: `convert` at `use` converts content between Markdown, ProseMirror JSON and text; `create` at `use` makes a document attached to an entity; `delete` at `use` deletes a document; `edit` at `use` edits a document on the server, merged with live edits; `get` at `use` answers a document's record and the caller's level on it; `list` at `use` answers the documents attached to an entity, in their order; `read` at `use` answers a document's content as Markdown, ProseMirror JSON or text; `restore` at `use` makes a saved version the document's state again, saving the state before it as a version; `save_version` at `use` saves the document's state now as a named version; `sync` at `use` opens a document for live editing: Yjs messages as byte streams both ways; `update` at `use` changes a document's title or place; `versions` at `use` answers a document's saved versions, newest first</must>
+</rule>

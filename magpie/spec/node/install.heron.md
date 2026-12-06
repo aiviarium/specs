@@ -57,3 +57,7 @@ database of their own.
 <rule id="no_server_shell" refs="system.command_line">
 <must_not>need SSH, copying files or replacing them on the server for an upgrade or a rollback</must_not>
 </rule>
+
+<rule id="magpie_server_server_methods" refs="system.server">
+<must>offer each `Server` method of `magpie.server` as its declaration gives it: `check_release` at `manage` reads the release source now, and answers what it found; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off; `status` at `use` answers the version the server runs, and what the last release check found; `upgrade` at `manage` upgrades the server to a release: fetches it, checks it against the release's SHA256SUMS and their signature, dumps the database when Magpie runs it, replaces the program keeping the one before, restarts and rolls back the program and the database if the new one does not come up healthy</must>
+</rule>

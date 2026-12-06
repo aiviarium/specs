@@ -4,6 +4,7 @@ include(
   "./sources.heron.md",
   "./directory.heron.md",
   "./accounts.heron.md",
+  "./local.heron.md",
   "./install.heron.md",
 )
 

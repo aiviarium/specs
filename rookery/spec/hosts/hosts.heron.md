@@ -105,3 +105,59 @@ another, or a workstation's apply names one.
 <rule id="hosts_update_rookeryd" refs="system.server">
 <must>update the named hosts, or every online host the caller manages that is behind, to the server's build as one job, four at a time, waiting until each host answers on the new build, when `rookery.hosts` is asked for `update_rookeryd`, which needs `manage` on each host and replaces a host that already runs the build only when the call forces it; it refuses when the server offers no build and when no host it would update is behind</must>
 </rule>
+
+<rule id="rookery_host_apply_methods" refs="system.host_daemon">
+<must>offer each `Apply` method of `rookery.host` as its declaration gives it: `apply` at `manage` unpacks a bundle, runs it with ansible-playbook on the host and streams its output</must>
+</rule>
+
+<rule id="rookery_host_docker_methods" refs="system.host_daemon">
+<must>offer each `Docker` method of `rookery.host` as its declaration gives it: `act` at `manage` starts, stops, restarts or takes down a project, streaming the output; `create_volume` at `manage` makes a local volume labelled as Rookery's, and gives it its owner; `deploy` at `manage` writes a project's folder (mode 0700, files 0600 unless they say) and runs docker compose up -d --remove-orphans, streaming its output; `logs` at `use` answers a project's container logs, oldest first, then new lines with follow; `projects` at `use` answers every project on the host; `remove_volume` at `manage` removes a volume; `status` at `use` answers a project's containers, with their state and health; `volume` at `use` answers one volume, measured; `volumes` at `use` answers the volumes on the engine</must>
+</rule>
+
+<rule id="rookery_host_files_methods" refs="system.host_daemon">
+<must>offer each `Files` method of `rookery.host` as its declaration gives it: `accounts` at `manage` answers the accounts the file methods may act as, with their roots: root, the agent, the operator and the people's accounts; `list` at `use` answers a page of what a folder holds; `read` at `use` answers a file's content as a byte stream; `remove` at `use` removes a file, or a folder with recursive; `rename` at `use` renames a file or folder, a link itself, atomically within one root; `stat` at `use` answers what a path is, or nothing when nothing is there; `write` at `use` writes a file from a byte stream</must>
+</rule>
+
+<rule id="rookery_host_host_methods" refs="system.host_daemon">
+<must>offer each `Host` method of `rookery.host` as its declaration gives it: `power` at `manage` reboots the host, powers it off or suspends it; `status` at `use` answers who the host is, what runs on it and what was applied, without measuring anything; `update` at `manage` upgrades the system's packages with apt, as root, in a session the caller owns</must>
+</rule>
+
+<rule id="rookery_host_logs_methods" refs="system.host_daemon">
+<must>offer each `Logs` method of `rookery.host` as its declaration gives it: `follow` at `manage` answers journal entries, then each one as it is logged, until the caller ends the call; `read` at `manage` answers journal entries, oldest first</must>
+</rule>
+
+<rule id="rookery_host_lsp_methods" refs="system.host_daemon">
+<must>offer each `Lsp` method of `rookery.host` as its declaration gives it: `connect` at `use` starts a server in a workspace as the agent account and relays its stdin and stdout, which carry LSP frames unchanged, as byte streams</must>
+</rule>
+
+<rule id="rookery_host_mesh_methods" refs="system.host_daemon">
+<must>offer each `Mesh` method of `rookery.host` as its declaration gives it: `configure` at `manage` applies a mesh configuration, which reverts by itself unless it is confirmed in time; `confirm` at `manage` confirms a pending configuration, from a new session, so it stays; `renew` at `manage` makes a new key pair now and gets a certificate for it from rookery.mesh; `status` at `use` answers the host's overlay address, groups, certificate and configuration</must>
+</rule>
+
+<rule id="rookery_host_network_methods" refs="system.host_daemon">
+<must>offer each `Network` method of `rookery.host` as its declaration gives it: `connect` at `use` answers a TCP connection to a port on the host's loopback that a feature of the last good apply declares (Network.ports); `dial` at `manage` answers a TCP connection to an address on the host's own networks, for Rookery to reach the endpoints of resources; `ports` at `use` answers the ports Network.connect reaches: those the applied features declare</must>
+</rule>
+
+<rule id="rookery_host_processes_methods" refs="system.host_daemon">
+<must>offer each `Processes` method of `rookery.host` as its declaration gives it: `list` at `use` answers the processes, from /proc; `signal` at `manage` sends a signal to a process</must>
+</rule>
+
+<rule id="rookery_host_sessions_methods" refs="system.host_daemon">
+<must>offer each `Sessions` method of `rookery.host` as its declaration gives it: `adopt` at `manage` makes the caller a participant of a session of another account, such as root's or an action's; `attach` at `use` joins a session: its output as a byte stream, live, and the caller's input as another; `close` at `use` ends a session (HUP, then TERM and KILL for a terminal, KILL after 5 seconds for a process) and forgets it with its output; `get` at `use` answers one session; `list` at `use` answers the sessions the caller may use, running and ended: every session of the agent account, and those of other accounts the caller opened or adopted; `open` at `use` opens a terminal or a process as the agent account; `output` at `use` answers a part of what a session wrote, by bytes or by its last lines; `resize` at `use` gives a terminal a new size; `screen` at `use` answers a terminal's screen as text; `signal` at `use` sends a signal to a session's process group; `watch` at `use` answers the sessions the caller may use, then each change as it happens, until the caller ends the call; `write` at `use` types into a terminal or writes to a process's input, without attaching</must>
+</rule>
+
+<rule id="rookery_host_terminals_methods" refs="system.host_daemon">
+<must>offer each `Terminals` method of `rookery.host` as its declaration gives it: `interrupt` at `use` presses the stop key in a terminal and tells what happened; `keep` at `use` sets whether a terminal replaces a lost program with a shell; `keys` at `use` presses named keys in a terminal, encoded for the program's keyboard modes; `kill` at `use` ends a terminal's program (HUP, TERM, then KILL) and keeps the terminal, finished, with its screen and history; `label` at `use` sets or removes a terminal's labels; `put` at `use` puts a file beside a terminal, on its host, for its program to read; `run` at `use` starts a program or a template with its task in a terminal as the agent account; `send` at `use` pastes text into a terminal and presses Enter, once a person typing there has paused, and can wait for the turn it starts; `status` at `use` answers the terminal holder of the agent's terminals, started when it does not run; `templates` at `use` answers the templates terminals can be started as; `wait` at `use` waits until a terminal's program goes quiet, prints a text, or ends</must>
+</rule>
+
+<rule id="rookery_host_units_methods" refs="system.host_daemon">
+<must>offer each `Units` method of `rookery.host` as its declaration gives it: `act` at `manage` starts, stops, restarts, reloads, enables or disables a unit; `get` at `use` answers one unit with its properties; `list` at `use` answers the units and their state</must>
+</rule>
+
+<rule id="rookery_hosts_actions_methods" refs="system.server">
+<must>offer each `Actions` method of `rookery.hosts` as its declaration gives it: `apply` at `use` builds the host's bundle and applies it on the host, as a job</must>
+</rule>
+
+<rule id="rookery_hosts_hosts_methods" refs="system.server">
+<must>offer each `Hosts` method of `rookery.hosts` as its declaration gives it: `add` at `manage` adds a host, pending, and enrols it over SSH from the server, as a job; `invite` at `manage` adds a host, pending, with a one-time invite it joins with; `probe` at `manage` reads a host's SSH host key without logging in, for the caller to confirm before add; `remove` at `use` removes a host with its grants, its certificate and its hub link, as a job; `update` at `use` renames a host or changes its labels</must>
+</rule>

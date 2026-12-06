@@ -75,3 +75,7 @@ points at.
 <rule id="references_listed" refs="system.backend">
 <must>list what an entity the caller may view refers to, or what refers to it or to one of its aliases, in the order the references were made, with the entity at the other end when the caller may view it and marked dangling when it doesn't exist</must>
 </rule>
+
+<rule id="magpie_entities_entities_methods" refs="system.server">
+<must>offer each `Entities` method of `magpie.entities` as its declaration gives it: `alias` at `use` makes a URI of the caller's scheme resolve to another entity; `references` at `use` answers what an entity refers to, or what refers to it, across apps, as far as the caller may view; `register` at `use` registers or updates an entity of a scheme the caller declares; `remove` at `use` removes an entity of the caller's scheme; `resolve` at `use` answers the entities of some URIs that the caller may view, aliases followed; `search` at `use` answers entities the caller may view that match words, best first, with counts by scheme; `text` at `use` answers the text of entities the caller may read, to read, search or give a model</must>
+</rule>

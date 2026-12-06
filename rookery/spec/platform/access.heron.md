@@ -50,3 +50,7 @@ A [level](#platform.access.level) a principal or a group holds on a resource, su
 <rule id="access_level_of" refs="system.server">
 <must>answer the level another principal holds on a resource, absent when it holds none, when `rookery.access` is asked for `level_of`, which needs `manage` on the resource</must>
 </rule>
+
+<rule id="rookery_access_access_methods" refs="system.server">
+<must>offer each `Access` method of `rookery.access` as its declaration gives it: `grant` at `use` grants a principal a level on a resource; `grants` at `use` answers who holds what on a resource; `level` at `use` answers the level the caller holds on a resource</must>
+</rule>

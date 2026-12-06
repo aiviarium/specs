@@ -44,3 +44,15 @@ virtual machines on an engine the nest runs.
 <rule id="provisioners_at_hub" refs="system.server">
 <must>list the facets at the hub that implement `rookery.provisioner` and that the caller may view, each with its type, host, own name and description, how many machines it made and the caller's level on it, and answer for `check` whether one named facet's engine can be used now, when `rookery.provisioners` is asked, which needs `use`; a facet the caller may not view, or the hub has not got, is not found</must>
 </rule>
+
+<rule id="rookery_machines_machines_methods" refs="system.server">
+<must>offer each `Machines` method of `rookery.machines` as its declaration gives it: `connect` at `use` answers a byte stream to one of a machine's endpoints, dialed from its nest; `create` at `use` makes a machine with a provisioner, as a job; `get` at `use` answers one machine; `list` at `use` answers the machines the caller may view; `logs` at `use` answers a machine's console or log: its last lines, then what follows</must>
+</rule>
+
+<rule id="rookery_provisioner_provisioner_methods" refs="system.host_daemon">
+<must>offer each `Provisioner` method of `rookery.provisioner` as its declaration gives it: `bootstrap` at `use` pushes the rookery binary into a new machine through the engine and runs rookery host join; `describe` at `use` answers what the provisioner is; `destroy` at `use` destroys a machine; `exec` at `use` runs a command in a machine and streams its output; `list` at `use` answers every machine the engine holds with these labels; `logs` at `use` answers a machine's console or log: its last lines, then what follows; `set_power` at `use` starts or stops a machine; `status` at `use` answers what a machine is doing now, with its address and endpoints</must>
+</rule>
+
+<rule id="rookery_provisioners_provisioners_methods" refs="system.server">
+<must>offer each `Provisioners` method of `rookery.provisioners` as its declaration gives it: `list` at `use` answers the provisioner facets at the hub the caller may view</must>
+</rule>

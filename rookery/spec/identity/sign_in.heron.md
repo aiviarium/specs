@@ -37,3 +37,7 @@ default up; with another provider only that setup step is left out.
 <must>read a person's name, login and email address from the provider's account the first time Rookery sees them and whenever an administrator lists the accounts</must>
 <rationale>the hub passes on only a caller's principal and groups</rationale>
 </rule>
+
+<rule id="rookery_accounts_accounts_methods" refs="system.server">
+<must>offer each `Accounts` method of `rookery.accounts` as its declaration gives it: `deactivate` at `manage` stops an account from signing in; `invite` at `manage` adds a person at the provider; `list` at `manage` answers the provider's accounts, those who never signed in too; `reactivate` at `manage` lets a deactivated account sign in again; `remove` at `manage` removes an account at the provider; `reset` at `manage` starts a password reset</must>
+</rule>

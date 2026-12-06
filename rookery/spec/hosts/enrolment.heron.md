@@ -55,3 +55,7 @@ machine's first boot and sets its host name to the host's name.
 <rule id="local_enrol_nest" refs="system.server">
 <must>add the server itself as a nest host with the name and features a call gives, a hub link, its credential and a profile, and answer its id, the hub's address, its pin and the credential, when `rookery.local` is asked for `enrol_nest`, which needs `use`; the host gets no certificate or address of its own, since its daemon uses the server's mesh, and the call is refused when the server has no mesh, the hub's address is not known yet, or a host has the name already</must>
 </rule>
+
+<rule id="rookery_local_local_methods" refs="system.server">
+<must>offer each `Local` method of `rookery.local` as its declaration gives it: `status` at `use` answers this server's state</must>
+</rule>

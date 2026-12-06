@@ -28,3 +28,7 @@ Rookery keeps its own secrets in the same secrets service it offers its features
 <rule id="secret_delete" refs="system.server">
 <must>remove a secret when `rookery.secrets` is asked for `delete`, which needs `use`; only a namespace's owner or an administrator may remove its global secrets, Rookery's own namespace is refused to every caller but Rookery, a person's secrets are not kept at all, and removing one that is not there is no error</must>
 </rule>
+
+<rule id="rookery_secrets_secrets_methods" refs="system.server">
+<must>offer each `Secrets` method of `rookery.secrets` as its declaration gives it: `get` at `use` answers a secret's value: a global one for its namespace's owner or an administrator, a person's for that person; `list` at `use` answers the secrets the caller may see, without their values; `rename` at `use` gives a secret another name; `set` at `use` sets a secret</must>
+</rule>
