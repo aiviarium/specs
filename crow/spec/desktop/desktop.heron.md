@@ -41,3 +41,7 @@ system keychain, open local ports and update itself.
 <rule id="checked_updates" refs="system.desktop_app">
 <must>check for a new version at start and every six hours, download it only when its release's `SHA256SUMS` passes the signature check and the download matches it, refuse a release with a bad signature, warn about one without a signature, and install it when the app quits</must>
 </rule>
+
+<rule id="quit_guard" refs="system.desktop_app">
+<must>quit on Ctrl+Q (Cmd+Q on macOS) only when it is held for a second, and say so when it is let go sooner</must>
+</rule>
