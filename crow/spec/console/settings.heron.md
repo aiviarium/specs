@@ -19,3 +19,15 @@ Settings subject without creating separate settings screens per host or project.
 <rule id="setting_row_controls" refs={[system.console, quiet_ui]}>
 <must>show each setting's resolved source layer and modified marker, save switches and choices immediately while offering Save and Discard for edited text, support filtering to "Only changed here", and provide Reset, Lock (where permitted) and Copy in each setting's menu</must>
 </rule>
+
+<rule id="app_setting_help" refs={[system.console, quiet_ui]}>
+<must>give every setting on the device's Appearance page a one-line description of what it does under its label, and include each hub setting's description in what Settings search matches</must>
+</rule>
+
+<rule id="app_setting_reset" refs={[system.console, quiet_ui]}>
+<must>mark an Appearance setting that differs from its default and offer a Reset control beside its label that sets it back, and offer Reset appearance for the whole page, which keeps the theme and offers Undo in a toast</must>
+</rule>
+
+<rule id="slider_values" refs={[system.console, quiet_ui]}>
+<must>let a slider's shown value be typed, committing on Enter or when focus leaves, clamped to its range and step, with Escape restoring the shown value, and reset a slider that has a default on double-click</must>
+</rule>
