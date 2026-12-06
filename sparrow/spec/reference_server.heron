@@ -1,9 +1,9 @@
 @display("Reference server")
 @icon("server")
 reference_server: section {
-  | **Design note, not part of the specification.** Snapshot of the draft design note, with the details and deviations of the Go implementation added in this copy; they are marked *(implementation)*. The live document is the source of truth.
+  | **The reference implementation, not the protocol.** What Sparrow's own programs do beyond the protocol: the details and deviations of the Go implementation are marked *(implementation)*, and the rules here bind the reference server and the `sparrow` command only.
   |
-  | The reference server is a Go program, `sparrow hub`, that implements the core protocol, the Hub Profile, the hub side of the Web Profile and `sparrow.hub.admin` v1. This note describes how it is built and configured. It is not part of the spec: another hub may make every choice here differently and still interoperate.
+  | The reference server is a Go program, `sparrow hub`, that implements the core protocol, the Hub Profile, the hub side of the Web Profile and `sparrow.hub.admin` v1. This section describes how it is built and configured. Another hub may make every choice here differently and still interoperate.
 
   @display("1. Layout")
   layout: guidance {
