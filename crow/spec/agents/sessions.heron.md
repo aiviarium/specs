@@ -41,6 +41,15 @@ sessions and live conversations.
 <must>filter the Changes tab's files by a text that their path contains, ignoring case</must>
 </rule>
 
+<rule id="changes_branch" refs={[system.agents_ui, quiet_ui]}>
+<must>offer the branch's changes as a source of the Changes tab when the checkout is on a branch other than its default branch, showing the working copy against the merge base of HEAD and the default branch from `Repository.mergeBase`, and reloading after a turn ends</must>
+<then>a checkout on its default branch, or a host without the method, offers the uncommitted changes and the commits alone</then>
+</rule>
+
+<rule id="changes_discard" refs={[system.agents_ui, quiet_ui]}>
+<must>offer Discard on each file of the uncommitted changes, which after a confirmation puts the file back as it is at HEAD with `WorkingCopy.discard`, deleting it when it is untracked, and reloads the tab</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>
