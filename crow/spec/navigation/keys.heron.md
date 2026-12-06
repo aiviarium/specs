@@ -71,3 +71,13 @@ edit modes) where pressing Escape closes only the newest layer.
 <rule id="find_in_chat" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer Find in the chat on Mod+F while a session's chat is shown, highlighting every case-insensitive match of the typed text in the transcript's shown text, with the count, the current match scrolled into view, Enter and Shift+Enter for the next and the previous, and Escape closing the bar and clearing the highlights</must>
 </rule>
+
+<rule id="session_setting_keys" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer Switch model on Mod+Shift+M and Switch effort on Mod+Shift+E while a session is shown, each listing the choices of the session's agent in a palette with the current one marked and favourite models first, and change the session's setting with `Sessions.configure` when one is picked</must>
+<then>an agent with only one choice leaves both keys alone</then>
+</rule>
+
+<rule id="cycle_mode_key" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>move the session to its agent's next mode, wrapping after the last, on Shift+Tab while focus is in the session's composer</must>
+<then>Shift+Tab elsewhere moves focus back as usual, and an agent with only one mode leaves Shift+Tab alone</then>
+</rule>

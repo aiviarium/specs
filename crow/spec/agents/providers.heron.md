@@ -59,7 +59,7 @@ session uses, all from the machine's Parrot service and the agents it reports.
 </rule>
 
 <rule id="model_favourites" refs={[system.agents_ui, agents.agent_sessions]}>
-<must>keep a person's favourite and hidden models per agent in the hub preference `client.crow.parrot.models`, list favourites first where a new session picks a model, and leave hidden ones out unless one is the value already chosen</must>
+<must>keep a person's favourite and hidden models per agent in the hub preference `client.crow.parrot.models`, list favourites first wherever a model is picked, for a new session or a running one, and leave hidden ones out unless one is the value already chosen</must>
 <then>hiding every model hides none</then>
 </rule>
 
