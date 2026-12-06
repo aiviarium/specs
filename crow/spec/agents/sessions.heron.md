@@ -16,6 +16,15 @@ sessions and live conversations.
 <must>provide a New session dialog (opening at most once even when a sessions list renders in multiple panes) to pick machine, absolute folder path, ready agent provider, compatible model, effort, mode and an optional opening prompt, remembering last choices per device, defaulting to known project or machine folders, tagging project-started sessions with the project's label and opening the chat immediately</must>
 </rule>
 
+<rule id="start_in_background" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>start the session in the background on Mod+Shift+Enter in the start dialog's first message, or with Start in background once a first message is typed; the dialog remains open with the same machine, folder, agent and settings, the message is cleared and focused, and a toast confirms the start and opens the session</must>
+<then>Mod+Enter still starts the session and opens it</then>
+</rule>
+
+<rule id="starter_prompts" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer starter prompts under an empty first message in the start dialog, each filling the message when chosen without starting the session</must>
+</rule>
+
 <rule id="agent_switcher" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>open a switcher on Mod+J listing agent sessions in attention order (needs you, failed, working, unread, then newest) under Needs you, Working and Recent, at most 30, and open one with Enter or Mod+1 to Mod+9</must>
 </rule>
