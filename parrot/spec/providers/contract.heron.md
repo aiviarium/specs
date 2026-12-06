@@ -13,6 +13,15 @@
 <then>a client shows whose account a session runs on, and what an unattended session may run on, before it starts one</then>
 </rule>
 
+<rule id="limits_from_the_cli" refs={[system.provider, any_agent_cli]}>
+<must>report a provider's subscription limits only as its CLI reports them, in its own output, events or commands, keep the latest per window, and report none for an API key</must>
+<then>limits never need a provider's private endpoint or a credential the CLI holds</then>
+</rule>
+
+<rule id="limit_warnings" refs={[system.provider, any_agent_cli]}>
+<must>tell a running session once when a window of its provider's limits reaches 80 percent, once at 90 percent and once when it is reached, with when it resets, and never switch accounts or retry by itself because of a limit</must>
+</rule>
+
 <rule id="status_from_the_cli" refs={[system.provider, any_agent_cli]}>
 <must>take whether a CLI is signed in from the CLI's own status command, and never from a key variable in the environment, and never by calling the model provider with a key</must>
 <then>the service doesn't use a credential on its own, and a provider is `ready` only when the CLI says it can work</then>
