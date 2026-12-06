@@ -1,11 +1,16 @@
 # What a provider says and does {#contract}
 
 <rule id="provider_listing" refs={[system.provider, any_agent_cli]}>
-<must>list each provider with its id, its name, its version where it found one, its status and, when it isn't `ready`, a detail that says why in a sentence a person can act on, and with its models, efforts, modes and commands and the defaults of the three settings</must>
+<must>answer `parrot.agents` `Providers.list` with each provider, its id, its name, its version where it found one, its status and, when it isn't `ready`, a detail that says why in a sentence a person can act on, and with its models, efforts, modes and commands and the defaults of the three settings</must>
 </rule>
 
 <rule id="provider_status" refs={[system.provider, any_agent_cli]}>
 <must>give a provider the status `ready` when its CLI is installed and signed in, `missing` when it isn't installed or isn't on the service's path, `signedOut` when it is installed but not signed in, `unsupported` when its version is outside the range the provider covers and `error` when checking failed</must>
+</rule>
+
+<rule id="provider_account_reported" refs={[system.provider, any_agent_cli]}>
+<must>report with each provider from `parrot.agents` `Providers.list` the `credential` its CLI is signed in with, `account` or `api_key`, when the provider is `ready` and the service can tell; the `owner` who signed in to an account through the service, only while the `credential` is `account` and the CLI's own status still reports the identity it reported at that sign-in; and the `automation` its terms allow for unattended sessions, `account_with_consent` where they allow a subscription, and absent where only an API key may run unattended</must>
+<then>a client shows whose account a session runs on, and what an unattended session may run on, before it starts one</then>
 </rule>
 
 <rule id="status_from_the_cli" refs={[system.provider, any_agent_cli]}>

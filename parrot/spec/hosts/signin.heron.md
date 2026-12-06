@@ -4,7 +4,7 @@ A host with a CLI but no sign-in has a provider whose status is `signedOut`. A p
 a client, outside any session and without a terminal of the host, through the same facet as everything else.
 
 <rule id="signin_through_facet" refs={[system.service, runs_on_rookery_hosts]}>
-<must>offer, for a provider whose CLI can be driven, a call that signs in to it, as a stream of the steps a person has to do and the provider with its new status at the end, a call that gives a step the code a person pasted, and a call that signs out</must>
+<must>offer, for a provider whose CLI can be driven, `parrot.agents` `Providers.sign_in`, which signs in to it as a stream of the steps a person has to do and the provider with its new status at the end, `parrot.agents` `Providers.answer_sign_in`, which gives a step the code a person pasted, and `parrot.agents` `Providers.sign_out`, which signs out</must>
 <then>a client shows a sign-in with no knowledge of any CLI</then>
 </rule>
 
@@ -61,7 +61,7 @@ a client, outside any session and without a terminal of the host, through the sa
 </rule>
 
 <rule id="signin_sign_out" refs={[system.provider, runs_on_rookery_hosts]}>
-<must>sign out of everything the provider signs in to through the service, with the CLI's own logout, learning what to sign out of from the CLI's own status command or the names it lists, and never by reading the file where it keeps credentials</must>
+<must>on `parrot.agents` `Providers.sign_out`, sign out of everything the provider signs in to through the service, with the CLI's own logout, learning what to sign out of from the CLI's own status command or the names it lists, and never by reading the file where it keeps credentials</must>
 </rule>
 
 <rule id="signin_undrivable_says_so" refs={[system.provider, runs_on_rookery_hosts]}>
