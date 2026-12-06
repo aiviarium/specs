@@ -51,3 +51,7 @@ machine's first boot and sets its host name to the host's name.
 <rule id="join_refuses_control_host" refs="system.command_line">
 <must>refuse to join the control host, which already runs the mesh; the install makes it a nest of its own when asked</must>
 </rule>
+
+<rule id="local_enrol_nest" refs="system.server">
+<must>add the server itself as a nest host with the name and features a call gives, a hub link, its credential and a profile, and answer its id, the hub's address, its pin and the credential, when `rookery.local` is asked for `enrol_nest`, which needs `use`; the host gets no certificate or address of its own, since its daemon uses the server's mesh, and the call is refused when the server has no mesh, the hub's address is not known yet, or a host has the name already</must>
+</rule>

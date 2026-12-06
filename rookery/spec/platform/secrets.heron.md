@@ -24,3 +24,7 @@ Rookery keeps its own secrets in the same secrets service it offers its features
 <rule id="secrets_never_returned" refs="system.server">
 <must_not>return a secret value from any read except to the plugin or part that declared it</must_not>
 </rule>
+
+<rule id="secret_delete" refs="system.server">
+<must>remove a secret when `rookery.secrets` is asked for `delete`, which needs `use`; only a namespace's owner or an administrator may remove its global secrets, Rookery's own namespace is refused to every caller but Rookery, a person's secrets are not kept at all, and removing one that is not there is no error</must>
+</rule>

@@ -24,3 +24,23 @@ virtual machines on an engine the nest runs.
 <rule id="endpoints_streamed" refs="system.host_daemon">
 <must>dial a machine's endpoints itself and hand them to the caller as byte streams through the hub</must>
 </rule>
+
+<rule id="machine_destroy" refs="system.server">
+<must>destroy a machine through the provisioner that made it and forget it, removing its host too when it has one, as a job, when `rookery.machines` is asked for `destroy`, which needs `manage` on it; a machine that is gone already is a success, and a machine with a job running is refused</must>
+</rule>
+
+<rule id="machine_set_power" refs="system.server">
+<must>start or stop a machine through the provisioner that made it, as a job, when `rookery.machines` is asked for `set_power`, which needs `use` on it, and refuse a machine with a job running</must>
+</rule>
+
+<rule id="machine_refresh" refs="system.server">
+<must>ask the provisioner what a machine is doing now and store its state, address and endpoints, when `rookery.machines` is asked for `refresh`, which needs `view` on it; a machine with no engine id is answered unchanged</must>
+</rule>
+
+<rule id="machine_exec" refs="system.server">
+<must>run a command in a machine as root through its engine for at most two minutes and answer its exit status, standard output and standard error, when `rookery.machines` is asked for `exec`, which needs `manage` on it; it refuses an empty command and a provisioner that is not at the hub</must>
+</rule>
+
+<rule id="provisioners_at_hub" refs="system.server">
+<must>list the facets at the hub that implement `rookery.provisioner` and that the caller may view, each with its type, host, own name and description, how many machines it made and the caller's level on it, and answer for `check` whether one named facet's engine can be used now, when `rookery.provisioners` is asked, which needs `use`; a facet the caller may not view, or the hub has not got, is not found</must>
+</rule>
