@@ -92,6 +92,10 @@ sessions and live conversations.
 <must>start side chats from a session's inspector, as sessions in the same folder with the same agent that are told not to change files, list them there, and keep them out of the sessions lists</must>
 </rule>
 
+<rule id="terminal_to_chat" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>put a terminal's selection, or its last lines when nothing is selected, into the composer from the terminal's Add to chat, and cite a terminal selection on Mod+L</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>
