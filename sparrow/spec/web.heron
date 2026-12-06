@@ -202,7 +202,7 @@ web: feature(sparrow.browser_compatible) {
     }
 
     reconnect_backoff: rule(parts.web_client) {
-      should {{ space reconnect attempts by a delay that doubles up to a maximum, each with random jitter, follow a `GoAway` retry delay within that maximum, and start over once a connection is ready }}
+      should {{ space reconnect attempts by a delay that doubles up to a maximum, each with random jitter, follow a `GoAway` retry delay within that maximum, start over once a connection is ready, and reconnect at once when a client is woken, as when the device comes back online or the page becomes visible }}
       then {{ the clients of a hub that restarts don't come back all at once, and a hub that is down isn't asked every second }}
     }
 
