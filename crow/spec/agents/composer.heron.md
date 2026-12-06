@@ -41,6 +41,22 @@ is in flight, manages queued messages and displays approvals and questions inlin
 <must>offer Stop and clear the queue in the queue's menu, confirm with the number of prompts, then interrupt and take out each queued prompt in order</must>
 </rule>
 
+<rule id="cite_selection" refs={[system.agents_ui, agents.agent_sessions]}>
+<while>a selection in the transcript isn't empty</while>
+<must>add its text as a chip holding it on Ctrl+L or Cmd+L, and leave the keystroke alone when the selection is empty or outside the transcript</must>
+<then>the prompt includes the selection</then>
+</rule>
+
+<rule id="changes_mention" refs={[system.agents_ui, agents.agent_sessions]}>
+<while>the session works in a repository</while>
+<must>offer the working copy's uncommitted changes in the `@` menu, and when sent add the changed files and branch to the prompt as context</must>
+<then>a status read that fails is a warning and doesn't block the prompt</then>
+</rule>
+
+<rule id="send_key" refs={[system.kit, phones_first]}>
+<must>let a person choose Enter or Mod+Enter to send, with Mod+Shift+Enter sending the other way under Mod+Enter; a phone always inserts a newline on Enter and sends from the button</must>
+</rule>
+
 <rule id="agent_commands_menu" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>populate the composer's `/` trigger menu from the active agent provider's declared commands and skills so a prompt starting with `/name` invokes the chosen command or skill</must>
 </rule>
