@@ -57,3 +57,17 @@ edit modes) where pressing Escape closes only the newest layer.
 <when>opened on a [phone](#principles.phone_viewport)</when>
 <must>present the command palette full screen with a visible Cancel control</must>
 </rule>
+
+<rule id="go_to_file" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer Go to file on Mod+P while a session whose machine has version control is shown, listing the files of its checkout from `Repository.files` in a palette ranked as the command palette ranks, and open a picked file in the host's editor as a reply's file reference does</must>
+<then>a list that stopped at its limit says so in the palette's placeholder, and a machine without version control doesn't offer Go to file</then>
+</rule>
+
+<rule id="find_in_files" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer Find in files on Mod+Shift+F while such a session is shown, searching its working copy with `Repository.search` 250 ms after typing stops, listing each match as its path and line with the line's text, and open a picked match in the host's editor at its line</must>
+<then>an answer to an older query is dropped, and a failed search shows its reason as the palette's only row</then>
+</rule>
+
+<rule id="find_in_chat" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer Find in the chat on Mod+F while a session's chat is shown, highlighting every case-insensitive match of the typed text in the transcript's shown text, with the count, the current match scrolled into view, Enter and Shift+Enter for the next and the previous, and Escape closing the bar and clearing the highlights</must>
+</rule>
