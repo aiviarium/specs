@@ -48,7 +48,7 @@ system keychain, open local ports and update itself.
 </rule>
 
 <rule id="manage_magpie_server" refs="system.desktop_app">
-<must>show Magpie's server in Settings beside the hubs: the version it runs, the newest release and the last check, upgrading by itself, an upgrade with its progress and its rolled-back or failed state, and its backups newest first with `Back up now` and `Restore` that confirms the backup's name and the restart</must>
+<must>show Magpie's server in Settings under the hub's heading: the version it runs, the newest release and the last check, upgrading by itself, an upgrade with its progress and its rolled-back or failed state, and its backups newest first with `Back up now` and `Restore` that confirms the backup's name and the restart</must>
 <then>an administrator upgrades, backs up and restores Magpie from Crow</then>
 </rule>
 
