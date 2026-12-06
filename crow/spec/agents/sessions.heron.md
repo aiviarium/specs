@@ -27,3 +27,15 @@ sessions and live conversations.
 <rule id="transcript_rendering_and_safety" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>render user prompts, safe Markdown responses (permitting only web and mail links and never injecting raw HTML), collapsible tool steps that reveal output on press, changed files as diffs, and any unknown future item kind as a generic step</must>
 </rule>
+
+<rule id="session_terminal" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>find the session's terminal among the host's sessions with `rookery.host` `Sessions.list` as the newest running terminal labelled with the session, join it with `Sessions.attach` as a viewer who types, show its title and the program's status word, offer to open a terminal in the session's workspace with `Terminals.run` and the session's label when there is none, join again after a dropped stream while the terminal still runs, and say when it ended with a way to find another</must>
+</rule>
+
+<rule id="session_checkout" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>show the branch or worktree a session works in and how many paths changed, reading `rookery.vcs` `Repository.info` and `WorkingCopy.status` through the host's provider and falling back to the branch the session started on, badge a checkout that is a worktree, and read it again after a turn ends</must>
+</rule>
+
+<rule id="session_worktree" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>when a checkout's provider advertises branches or worktrees, offer to start a session on a new branch with `WorkingCopy.createBranch` or in a new worktree with `WorkingCopy.addWorktree`; the worktree's folder defaults beside the checkout and is named for the branch, the person can type another absolute path, and the session starts in the worktree so the original checkout is left as it was</must>
+</rule>

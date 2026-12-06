@@ -1,5 +1,6 @@
 include(
   "./sessions.heron.md",
+  "./providers.heron.md",
   "./composer.heron.md",
 )
 
