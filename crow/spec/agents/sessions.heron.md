@@ -100,6 +100,10 @@ sessions and live conversations.
 <must>show a session's terminals as tabs in its Terminal tab, opening another in the session's folder and closing one from its tab</must>
 </rule>
 
+<rule id="open_in_editor" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer, on the desktop app for a session on the same computer, to open its folder or a file from its Files tab in an installed editor or the file manager, remembering the editor last used</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>
