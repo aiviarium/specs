@@ -184,3 +184,8 @@ sessions and live conversations.
 <rule id="batched_updates" refs={[system.agents_ui]}>
 <must>apply a session's streamed updates to the view at most once per frame, and draw a Changes list of more than 200 files windowed</must>
 </rule>
+
+<rule id="rewind_files" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer, on a user message of a session whose host keeps checkpoints, to rewind the session's files to before it after a confirmation, with an undo</must>
+<then>the conversation stays as it is</then>
+</rule>
