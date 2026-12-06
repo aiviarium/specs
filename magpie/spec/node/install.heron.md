@@ -78,7 +78,7 @@ a manifest, the database's dump, every blob and the sealing key.
 </rule>
 
 <rule id="restore" refs="system.command_line">
-<must>read a restore's manifest first, refuse a format other than 1, refuse a schema newer than the program knows, and refuse an install that holds data already (a collection, an entity or a blob) without `--force`</must>
+<must>read a restore's manifest first, refuse a format other than 1, refuse a schema newer than the program knows, and refuse an install that holds data already (an entity or a blob) without `--force`</must>
 <then>an older archive restores and the migrations on start bring it up, while a newer one is refused before anything is replaced</then>
 </rule>
 
