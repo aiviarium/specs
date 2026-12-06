@@ -14,3 +14,8 @@ checkout's changes and files, a terminal, and, in time, a preview, change reques
 <rule id="inspector_phone_sheet" refs={[system.kit, phones_first]}>
 <must>on a phone, draw an open inspector as a full-height sheet over the page rather than a side pane, with the same tabs and strip, and leave it closed until the person asks for it</must>
 </rule>
+
+<rule id="inspector_keeps_content" refs={[system.kit, quiet_ui]}>
+<must>keep the page's main content mounted while the inspector opens, closes or splits</must>
+<then>a draft, a scroll position or a focused field in the page is kept when the inspector is toggled</then>
+</rule>
