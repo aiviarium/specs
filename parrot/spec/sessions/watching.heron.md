@@ -28,3 +28,8 @@ sequence number, and a watcher receives it as an event.
 <rule id="history_pages" refs={[system.runtime, durable_sessions]}>
 <must>page a session's items for `parrot.agents` `Sessions.history` with the newest page first and a cursor to the page before it, in the order the items started</must>
 </rule>
+
+<rule id="watch_recent" refs={[system.runtime, durable_sessions]}>
+<must>when a first watch asks for a number of recent items, send the session, all its turns and open requests, and only the newest that many items in their order, then `older` before `synced` if any item was left out, and leave a replay from a sequence number as it was</must>
+<then>a long session opens at once at its newest items, and the rest come from history a page at a time</then>
+</rule>
