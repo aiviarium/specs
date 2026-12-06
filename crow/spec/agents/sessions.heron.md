@@ -28,6 +28,11 @@ sessions and live conversations.
 <must>render user prompts, safe Markdown responses (permitting only web and mail links and never injecting raw HTML), collapsible tool steps that reveal output on press, changed files as diffs, and any unknown future item kind as a generic step</must>
 </rule>
 
+<rule id="rich_replies" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>open a reply's `file:line` references inside the session's folder in the host's editor at the line, show data images and load a web image only when the reader asks for it, draw Mermaid fences at a strict security level with their source a click away, render `$…$`, `$$…$$` and `math` fences with KaTeX without trusted commands, and draw plans as cards with progress and step states</must>
+<then>a reference outside the session's folder, or climbing out of it, stays text, and Mermaid and KaTeX load only with a block that needs them</then>
+</rule>
+
 <rule id="turn_timers" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>time each turn as "Working for" while it runs and "Worked for" once it ends, and time each reasoning step as "Thought for"</must>
 </rule>
