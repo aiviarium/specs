@@ -43,3 +43,13 @@
 <must>end the process group of each recorded CLI that still runs when the service starts, once it has checked that the process is the one that was recorded and not a later one with the same number, and kill it when it does not end</must>
 <then>a crash leaves no CLI using quota and ports with nobody to hear it, and no unrelated process is ended</then>
 </rule>
+
+<rule id="store_indexed" refs={[system.store, sessions.durable_sessions]}>
+<must>keep beside each session the columns its queries need, and a full-text index of its title and of the text of its items: what people and agents wrote, plans, commands and the paths of changed files, not outputs or reasoning; and change the index in the same transaction as the value it indexes</must>
+<then>a search reads the index, never decodes every session, and never finds text a session no longer has</then>
+</rule>
+
+<rule id="store_migrates" refs={[system.store, sessions.durable_sessions]}>
+<must>record the version of its schema in the database, and bring an older database to the current version when it opens it, in one transaction, before it serves</must>
+<then>an upgrade keeps every session, and a failed migration leaves the database as it was</then>
+</rule>
