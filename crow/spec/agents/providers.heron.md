@@ -67,3 +67,7 @@ session uses, all from the machine's Parrot service and the agents it reports.
 <must>begin the model, effort and mode in the start dialog with `Defaults.resolve` for the chosen machine, agent and folder, ahead of the last choice, and keep a field the person changed in the dialog, saying beside a field when its value is a project's or the machine's default</must>
 <then>without the method, or when it fails, the dialog begins as before</then>
 </rule>
+
+<rule id="keep_awake" refs={[system.agents_ui]}>
+<must>keep the desktop computer from sleeping while any listed session is working, unless the person turned it off in the agent settings</must>
+</rule>
