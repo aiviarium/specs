@@ -13,6 +13,11 @@ The Postgres the install runs in a container of its own for Magpie, unless the o
 database of their own.
 </term>
 
+<term id="backup_archive" aliases={["backup", "archive"]}>
+One file, `magpie-backup-\<UTC time>.tar.gz`, in the server's backups folder, `<data dir>/backups/`:
+a manifest, the database's dump, every blob and the sealing key.
+</term>
+
 <rule id="repeatable" refs="system.command_line">
 <must>give every step of the install a deadline and a message, and change nothing that's already set up when it runs again</must>
 </rule>
@@ -59,5 +64,34 @@ database of their own.
 </rule>
 
 <rule id="magpie_server_server_methods" refs="system.server">
-<must>offer each `Server` method of `magpie.server` as its declaration gives it: `check_release` at `manage` reads the release source now, and answers what it found; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off; `status` at `use` answers the version the server runs, and what the last release check found; `upgrade` at `manage` upgrades the server to a release: fetches it, checks it against the release's SHA256SUMS and their signature, dumps the database when Magpie runs it, replaces the program keeping the one before, restarts and rolls back the program and the database if the new one does not come up healthy</must>
+<must>offer each `Server` method of `magpie.server` as its declaration gives it: `check_release` at `manage` reads the release source now, and answers what it found; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off; `status` at `use` answers the version the server runs, and what the last release check found; `upgrade` at `manage` upgrades the server to a release: fetches it, checks it against the release's SHA256SUMS and their signature, dumps the database when Magpie runs it, replaces the program keeping the one before, restarts and rolls back the program and the database if the new one does not come up healthy; `backup` at `manage` writes a [backup](#node.install.backup_archive) into the backups folder and answers its name, size and time; `backups` at `manage` answers them newest first; `restore` at `manage` puts one back</must>
+</rule>
+
+<rule id="backup" refs="system.command_line">
+<must>write a whole server as one [archive](#node.install.backup_archive) with `magpie server backup`: `magpie-backup-\<yyyymmddThhmmssZ>.tar.gz` in `<data dir>/backups/`, the folder 0700 and the file 0600, or where `--out` names, and print its path and size</must>
+<then>an operator keeps one file, and `magpie server restore` puts a server back from it</then>
+</rule>
+
+<rule id="backup_contents" refs="system.command_line">
+<must>begin an archive with a `manifest.json` naming its format (1), the Magpie version that wrote it, the store's schema version, when it was made, and the database and blob store kinds, and then hold the database's dump, every blob and the sealing key</must>
+<then>a restore reads the manifest first, and knows what the archive is before it changes anything</then>
+</rule>
+
+<rule id="restore" refs="system.command_line">
+<must>read a restore's manifest first, refuse a format other than 1, refuse a schema newer than the program knows, and refuse an install that holds data already (a collection, an entity or a blob) without `--force`</must>
+<then>an older archive restores and the migrations on start bring it up, while a newer one is refused before anything is replaced</then>
+</rule>
+
+<rule id="restore_sequence" refs="system.server">
+<must>stop the server, put back the database, every blob and the sealing key (0600), start the server and wait until it answers healthy, and start it again when the restore fails</must>
+<then>a restore leaves no server down</then>
+</rule>
+
+<rule id="backend_backup" refs="system.server">
+<must>take the database's dump with the backend's own tool (Postgres's `pg_dump` custom format, or a SQLite copy) and read every blob through the [blob store](#system.blob_store)'s interface, streaming it rather than holding it all in memory</must>
+<then>a filesystem and an S3-compatible store back up alike, and a large blob does not have to fit in memory</then>
+</rule>
+
+<rule id="backup_secrets" refs="system.command_line">
+<must_not>write the sealing key, a database password or a blob's content to its output, its logs or a command line</must_not>
 </rule>
