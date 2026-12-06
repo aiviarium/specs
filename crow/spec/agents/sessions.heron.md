@@ -195,5 +195,5 @@ sessions and live conversations.
 </rule>
 
 <rule id="start_machine_load" refs={[system.agents_ui, agents.agent_sessions]}>
-<must>show each machine's CPU and memory use and its active sessions in the start dialog's machine picker, read while the dialog is open</must>
+<must>show each machine's CPU and memory use and its active sessions in the machine picker of the start dialog, read while the dialog is open</must>
 </rule>
