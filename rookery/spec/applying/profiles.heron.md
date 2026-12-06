@@ -23,6 +23,14 @@ actions and the provisioner types it offers.
 <must>answer the revisions of a host's profile, newest first, from before the revision a call names or from the newest when it names none, at most the number it asks for, 100 by default and 1000 at most, each with its number, when and who made it, when `rookery.profiles` is asked for `history`, which needs `use` on the host</must>
 </rule>
 
+<rule id="profile_restore" refs="system.server">
+<must>store a new revision whose host type, features and settings are those of the revision a call names, made by the caller, when `rookery.profiles` is asked for `restore`, which needs `use` on the host; keep the current secret values of features it still lists and forget the others; answer not found for a revision it has not got; not apply it</must>
+</rule>
+
+<rule id="profile_revisions_kept" refs="system.server">
+<must>keep at least the newest 50 revisions of each host's profile and the revision last applied to it, may forget older ones, and keep them in the state so they go with its backups</must>
+</rule>
+
 <rule id="profile_catalogue" refs="system.server">
 <must>answer the host types, the role's settings and the installed plugins' features with what each installs and the facet a client draws its form from, when `rookery.profiles` is asked for `catalogue`, which needs `use`</must>
 </rule>
@@ -56,5 +64,5 @@ actions and the provisioner types it offers.
 </rule>
 
 <rule id="rookery_profiles_profiles_methods" refs="system.server">
-<must>offer each `Profiles` method of `rookery.profiles` as its declaration gives it: `check` at `use` answers what is wrong with a profile; an empty list means it is valid; `get` at `use` answers a host's current profile; `put` at `use` stores a new revision of a host's profile</must>
+<must>offer each `Profiles` method of `rookery.profiles` as its declaration gives it: `check` at `use` answers what is wrong with a profile; an empty list means it is valid; `get` at `use` answers a host's current profile; `put` at `use` stores a new revision of a host's profile; `restore` at `use` stores a revision that restores an earlier one</must>
 </rule>
