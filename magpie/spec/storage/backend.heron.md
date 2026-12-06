@@ -123,6 +123,26 @@ The caller may see the record but may not do this with it.
 <rationale>Claims, the feed's positions, signals and events then need no coordination between processes, so both backends meet the contract the same way.</rationale>
 </rule>
 
+<rule id="one_writer" refs="storage.any_backend">
+<when>the backend is SQLite</when>
+<must>run every [write](#storage.backend.write) on one writer connection, each transaction begun immediately, so writes commit one at a time</must>
+<then>no writer waits for another process's lock, and the order writes commit is the order of their writes</then>
+<rationale>SQLite has one writer at a time; a pool of writers would turn contention into busy-waiting and lost updates on upgrades.</rationale>
+</rule>
+
+<rule id="signals_in_process" refs="storage.any_backend">
+<when>the backend is SQLite</when>
+<must>deliver [signals](#storage.backend.signal) in process, after the write that sends them commits, and never from a database's own notice channel</must>
+<then>the same signal rules hold without `LISTEN`/`NOTIFY`, and a writer never waits for a subscriber</then>
+</rule>
+
+<rule id="single_process_lock" refs="storage.any_backend">
+<when>the backend is SQLite</when>
+<must>hold an exclusive lock on `<database>.lock` for as long as the server process runs, and refuse a second process on the same file with a message that names the database</must>
+<then>two servers never share one file, and a server that starts again after the first one ended takes the lock</then>
+<rationale>Every backend lets one process use a database; SQLite's lock is the file beside its database, taken before the database opens.</rationale>
+</rule>
+
 <rule id="migrations_in_order" refs="system.backend">
 <must>apply the migrations of its schema that the database lacks, in order, each in a transaction of its own, before the server uses the database</must>
 </rule>
