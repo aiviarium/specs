@@ -86,3 +86,11 @@ is in flight, manages queued messages and displays approvals and questions inlin
 <rule id="answering_agent_requests" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>present open agent requests at the end of the transcript in oldest-first order: approvals as an approval card showing the affected command, paths or host with Allow once, Allow for longer, Deny and any extra provider choices; questions as a form supporting single-select, multi-select and free text; text input and sign-in prompts with codes and web-only links; and a free-text fallback for unknown request kinds</must>
 </rule>
+
+<rule id="composer_path_drop" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>take a file or folder dragged from the Files tab into the composer as an @ mention of it</must>
+</rule>
+
+<rule id="composer_cite" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>cite the selected text of a file, diff, terminal or the transcript in the composer on Mod+L, labelled with its file and lines where known</must>
+</rule>
