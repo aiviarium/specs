@@ -1,6 +1,7 @@
 # Installing and upgrading {#install}
 
-`magpie server install` sets a server up on Ubuntu 24.04 or later, run as root. It joins a hub
+`magpie server install` sets a server up on Ubuntu 24.04 or later, run as root on that server or,
+given `USER@ADDRESS`, over SSH from the client that holds the operator's key. It joins a hub
 that exists, or sets up a plain Sparrow hub of its own.
 
 | Mode        | How                                | The hub                                                                 |
@@ -65,6 +66,12 @@ a manifest, the database's dump, every blob and the sealing key.
 
 <rule id="magpie_server_server_methods" refs="system.server">
 <must>offer each `Server` method of `magpie.server` as its declaration gives it: `check_release` at `manage` reads the release source now, and answers what it found; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off; `status` at `use` answers the version the server runs, and what the last release check found; `upgrade` at `manage` upgrades the server to a release: fetches it, checks it against the release's SHA256SUMS and their signature, dumps the database when Magpie runs it, replaces the program keeping the one before, restarts and rolls back the program and the database if the new one does not come up healthy; `backup` at `manage` writes a [backup](#node.install.backup_archive) into the backups folder and answers its name, size and time; `backups` at `manage` answers them newest first; `restore` at `manage` puts one back</must>
+</rule>
+
+<rule id="install_over_ssh" refs="system.command_line">
+<when>the install names a server as `USER@ADDRESS`</when>
+<must>run from the client with the operator's SSH key: read the server's system and architecture, copy Magpie's release program for it over SSH after checking it against the release's SHA256SUMS and their signature, and run `magpie server install` there with the same answers, streaming its output; with `--plan`, print the steps and change nothing</must>
+<then>an operator without a shell on the server installs Magpie from their own computer</then>
 </rule>
 
 <rule id="backup" refs="system.command_line">
