@@ -49,3 +49,8 @@ A source that names a folder by the facet that serves its files and an absolute 
 <rule id="magpie_sources_timeline_methods" refs="system.server">
 <must>offer each `Timeline` method of `magpie.sources` as its declaration gives it: `append_event` at `use` adds an event of the caller's namespace; `events` at `use` answers a timeline, oldest first; `watch_events` at `use` answers a timeline's events after a seq, then each new one, until the caller ends the call or loses access</must>
 </rule>
+
+<rule id="magpie_sources_repository_events" refs="system.server">
+<must>send `magpie.sources.changed` on `magpie.events` when a repository is registered or removed, naming the repository and the change, to the people of its space or, when it has none, to its registrar</must>
+<then>a client showing a project's sources follows registrations without reading the list again by hand</then>
+</rule>
