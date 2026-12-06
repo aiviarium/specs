@@ -52,7 +52,7 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="session_checkpoints" refs={[system.runtime, durable_sessions]}>
-<must>answer `parrot.agents` `Sessions.checkpoints` with each turn's start and end commits, oldest first, and mark a checkpoint taken for a rewind with turn 0 and a rewind flag</must>
+<must>answer `parrot.agents` `Sessions.checkpoints` with each turn's start and end commits, the turn's id, oldest first, and mark a checkpoint taken for a rewind with turn 0 and a rewind flag</must>
 </rule>
 
 <rule id="rewind_files" refs={[system.runtime, durable_sessions]}>
