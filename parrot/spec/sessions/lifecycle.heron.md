@@ -56,7 +56,7 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="rewind_files" refs={[system.runtime, durable_sessions]}>
-<must>on `parrot.agents` `Sessions.rewind`, record a rewind checkpoint first, then put the session's files back to the start checkpoint of the turn named, leaving the conversation alone, and fail with `failed_precondition` while a turn runs and `not_found` when that turn has no start checkpoint</must>
+<must>on `parrot.agents` `Sessions.rewind`, record a rewind checkpoint first, then put the session's files back to the start checkpoint of the turn named, or to a checkpoint it names from the list, leaving the conversation alone, and fail with `failed_precondition` while a turn runs and `not_found` when that turn or checkpoint isn't there</must>
 </rule>
 
 <rule id="remove_checkpoints" refs={[system.runtime, durable_sessions]}>
