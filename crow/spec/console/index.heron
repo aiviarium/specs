@@ -1,5 +1,6 @@
 include(
   "./console.heron.md",
+  "./pages.heron.md",
   "./files.heron.md",
   "./settings.heron.md",
   "./health.heron.md",
