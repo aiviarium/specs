@@ -25,3 +25,27 @@ A source that names a folder by the facet that serves its files and an absolute 
 <rule id="providers_by_clients" refs="system.client">
 <must>find the facets of version-control providers and of files itself, by interface hash, rather than asking Magpie for them</must>
 </rule>
+
+<rule id="magpie_sources_actions_methods" refs="system.server">
+<must>offer each `Actions` method of `magpie.sources` as its declaration gives it: `actions` at `use` answers the actions offered on a target, as far as Magpie can tell: a client still checks abilities against the provider; `declare_action` at `use` offers an action of the caller's namespace; `get` at `use` answers one run of an action, by its id; `invocations` at `use` answers the runs of the caller's actions waiting for an answer, then each new one, until the caller ends the call; `invoke` at `use` runs an action: records the run for its app, which answers with resolve; `remove_action` at `use` takes one of the caller's actions away; `resolve` at `use` answers a run of one of the caller's actions</must>
+</rule>
+
+<rule id="magpie_sources_changes_methods" refs="system.server">
+<must>offer each `Changes` method of `magpie.sources` as its declaration gives it: `change` at `use` answers one change request; `changes` at `use` answers a repository's change requests, the most recently changed first; `comment` at `use` comments on a change request; `comments` at `use` answers a change request's comments and reviews, oldest first; `create_change` at `use` proposes a change, or updates the one mirrored from the same external place; `review` at `use` reviews a change request; `update_change` at `use` changes a change request: its author, or manage on the repository; an app with use sets state, category and revisions</must>
+</rule>
+
+<rule id="magpie_sources_repositories_methods" refs="system.server">
+<must>offer each `Repositories` method of `magpie.sources` as its declaration gives it: `register` at `use` registers a repository; `remove_repository` at `use` forgets a repository, with its change requests, statuses and timeline; `repositories` at `use` answers the repositories the caller may view, by name; `repository` at `use` answers one repository; `update_repository` at `use` changes a repository</must>
+</rule>
+
+<rule id="magpie_sources_spaces_methods" refs="system.server">
+<must>offer each `Spaces` method of `magpie.sources` as its declaration gives it: `add_source` at `use` adds a source to a space; `remove_source` at `use` takes a source out of its space; `sources` at `use` answers a space's sources, in the space's order; `update_source` at `use` relabels or moves a source</must>
+</rule>
+
+<rule id="magpie_sources_statuses_methods" refs="system.server">
+<must>offer each `Statuses` method of `magpie.sources` as its declaration gives it: `post_status` at `use` sets one of the caller's statuses; `statuses` at `use` answers the statuses on a target, by namespace and name</must>
+</rule>
+
+<rule id="magpie_sources_timeline_methods" refs="system.server">
+<must>offer each `Timeline` method of `magpie.sources` as its declaration gives it: `append_event` at `use` adds an event of the caller's namespace; `events` at `use` answers a timeline, oldest first; `watch_events` at `use` answers a timeline's events after a seq, then each new one, until the caller ends the call or loses access</must>
+</rule>

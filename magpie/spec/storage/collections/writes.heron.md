@@ -165,3 +165,7 @@ to a list, `removeValue` from a list, or `unset`.
 <while>a write carries an [idempotency key](#storage.collections.writes.idempotency_key)</while>
 <must>answer a repeat of the same request with the rows the first one wrote, as they are now and by their id alone once purged, without writing again, and refuse another request with the same key as [invalid](#storage.backend.outcomes.invalid)</must>
 </rule>
+
+<rule id="magpie_data_rows_methods" refs="system.server">
+<must>offer each `Rows` method of `magpie.data` as its declaration gives it: `batch` at `use` writes, topic messages and jobs in one transaction; `delete` at `use` deletes a row: to the trash when the collection has one, for good with purge; `import_op` at `use` imports up to 500 rows in one transaction, reporting the rows that fail by index; `insert` at `use` inserts a row; `restore` at `use` takes a row out of the trash; `update` at `use` changes fields of a row; `upsert` at `use` inserts a row, or updates the one whose on fields match</must>
+</rule>

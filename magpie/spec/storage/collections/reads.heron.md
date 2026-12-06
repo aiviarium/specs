@@ -111,3 +111,7 @@ A longest run of Unicode letters and digits in a text, compared after case foldi
 <rule id="aggregates" refs="system.backend">
 <must>compute `count`, `sum`, `avg`, `min` and `max` over the rows a query matches, grouped by the fields it names, in at most 1000 groups</must>
 </rule>
+
+<rule id="magpie_data_rows_methods" refs="system.server">
+<must>offer each `Rows` method of `magpie.data` as its declaration gives it: `aggregate` at `use` answers grouped counts, sums, averages and extremes over the rows the caller may read; `collections` at `use` answers the collections and their fields; `count` at `use` answers how many rows the caller may read match; `find` at `use` answers a page of the rows the caller may read that match; `get` at `use` answers rows by id, leaving out those the caller may not read; `history` at `use` answers a row's changes, field by field, newest first</must>
+</rule>

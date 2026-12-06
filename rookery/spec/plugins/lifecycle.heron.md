@@ -33,3 +33,11 @@
 <must>publish an installed and enabled plugin's interface documents to the hub so feature services may claim them and clients may look them up, keep publishing the interface documents of every version an upgrade brought while it remains installed and enabled, and remove them when the plugin is disabled or uninstalled</must>
 <then>hosts still running an earlier feature service stay valid after a plugin upgrade until apply updates them</then>
 </rule>
+
+<rule id="rookery_plugins_plugins_methods" refs="system.server">
+<must>offer each `Plugins` method of `rookery.plugins` as its declaration gives it: `get` at `use` answers one installed plugin; `install` at `manage` installs reviewed plugins from a source at its commit, as a job; `list` at `use` answers the installed plugins; `review` at `manage` evaluates plugins of a source in the sandbox and shows what installing them would accept; `set_enabled` at `manage` turns a plugin on or off; `uninstall` at `manage` removes a plugin and its grants, and fails its waiting jobs, as a job</must>
+</rule>
+
+<rule id="rookery_plugins_sources_methods" refs="system.server">
+<must>offer each `Sources` method of `rookery.plugins` as its declaration gives it: `accept` at `manage` moves a source to a newer commit and updates its installed plugins as reviewed, as a job; `add` at `manage` adds a source and reads it, as a job; `check` at `manage` reads sources again for newer commits, as a job; `list` at `use` answers the plugin sources, with the commit each is pinned to and any newer one seen; `remove` at `manage` removes a source no installed plugin comes from; `set` at `manage` changes whether a git source follows a ref or its releases, in place, and reads it again, as a job; `trust` at `manage` replaces the keys a source trusts</must>
+</rule>

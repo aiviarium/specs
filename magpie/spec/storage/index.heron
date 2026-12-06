@@ -8,6 +8,8 @@ include(
   "./blobs.heron.md",
   "./settings.heron.md",
   "./sealing.heron.md",
+  "./values.heron.md",
+  "./topics.heron.md",
   "./across.heron.md",
   "./conformance.heron.md",
 )

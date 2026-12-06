@@ -3,6 +3,7 @@ include(
   "./secrets.heron.md",
   "./services.heron.md",
   "./jobs.heron.md",
+  "./audit.heron.md",
 )
 
 | The services Rookery keeps for its own resources, its features and its plugins: grants, jobs,

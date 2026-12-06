@@ -104,3 +104,11 @@ over SSH.
 <when>the hub is configured to serve a folder of its own</when>
 <must>serve that folder, keep the versions and say in `status` which folder it is</must>
 </rule>
+
+<rule id="rookery_server_server_methods" refs="system.server">
+<must>offer each `Server` method of `rookery.server` as its declaration gives it: `backup` at `manage` answers a backup of the server as a byte stream: a consistent copy of Rookery's state, the mesh's CA certificates and the files its sealed values need; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off</must>
+</rule>
+
+<rule id="rookery_web_web_methods" refs="system.server">
+<must>offer each `Web` method of `rookery.web` as its declaration gives it: `accept` at `manage` unpacks the candidate with that digest as a new version and switches the hub to it, in one step; `status` at `use` answers the source, the candidate, the version the hub serves and the ones the server keeps</must>
+</rule>

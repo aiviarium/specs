@@ -36,3 +36,11 @@ change it.
 <while>a caller reaches the server through a peer hub, as `peer:<hub>/user:<sub>`</while>
 <must>treat them as a guest: shown in search and mentions with their hub's name, given no personal settings layers, and granted space access like anyone else</must>
 </rule>
+
+<rule id="magpie_users_groups_methods" refs="system.server">
+<must>offer each `Groups` method of `magpie.users` as its declaration gives it: `add_member` at `manage` puts a person in a group; `create_group` at `manage` makes a group; `delete_group` at `manage` removes a group and the grants that name it; `groups` at `use` answers the groups; `members` at `use` answers the people in a group; `remove_member` at `manage` takes a person out of a group</must>
+</rule>
+
+<rule id="magpie_users_users_methods" refs="system.server">
+<must>offer each `Users` method of `magpie.users` as its declaration gives it: `ensure` at `manage` makes the record of a person who has not signed in yet, such as someone just invited at their identity provider, so they can be put in groups; their first sign-in finds it by principal; `get` at `use` answers one person; `list` at `use` answers the people of the installation; `me` at `use` answers the caller, with whether they are an administrator; `search` at `use` answers people whose handle, name or email address match some words: handles first, then names that start with them; `set_disabled` at `manage` lets a person sign in, or stops them and ends their sessions; `update_me` at `use` changes the caller's own name, handle, pronouns or picture</must>
+</rule>

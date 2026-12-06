@@ -28,3 +28,7 @@ Magpie keeps its own values in the same storage and secrets services it offers e
 <rule id="structured_storage" refs="system.server">
 <must>store values as structured Sparrow values, integers, floats, times, bytes, UUIDs, lists and maps, never as JSON text, so a value reads back with the types it was written with</must>
 </rule>
+
+<rule id="magpie_secrets_secrets_methods" refs="system.server">
+<must>offer each `Secrets` method of `magpie.secrets` as its declaration gives it: `delete` at `use` removes a secret; `get` at `use` answers a secret's value: a global one for its namespace's owner or an administrator, a person's for that person; `list` at `use` answers the secrets the caller may see, without their values; `rename` at `use` gives a secret another name; `set` at `use` sets a secret</must>
+</rule>

@@ -33,3 +33,7 @@ never over SSH.
 <rule id="auto_update_switch" refs="system.server">
 <must>turn automatic host updates on or off when `rookery.release` is called to `setAutoUpdate`, which needs `manage`, keep the choice across restarts, and report it with the release</must>
 </rule>
+
+<rule id="rookery_release_release_methods" refs="system.server">
+<must>offer each `Release` method of `rookery.release` as its declaration gives it: `current` at `use` answers the version and the programs the server offers; `download` at `use` answers the program for one system as a byte stream</must>
+</rule>

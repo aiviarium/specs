@@ -41,3 +41,7 @@ size, the SHA-256 of its bytes, who put it, the app that put it, if any, and whe
 <rule id="blob_reads_checked" refs="system.server">
 <must>answer a blob the caller may not read as [not found](#storage.backend.outcomes.not_found): it may read the blobs it put, an app those it put, the administrators any, and others as the app the blob is attached to allows</must>
 </rule>
+
+<rule id="magpie_blobs_blobs_methods" refs="system.server">
+<must>offer each `Blobs` method of `magpie.blobs` as its declaration gives it: `delete` at `use` deletes a blob the caller put; `get` at `use` answers what a blob is: its size, type and hash; `put` at `use` keeps a blob from a byte stream; `read` at `use` answers a blob's bytes as a byte stream</must>
+</rule>

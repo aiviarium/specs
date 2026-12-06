@@ -30,3 +30,7 @@ its kinds of space and its settings.
 <rule id="remove_keeps_rows" refs="system.server">
 <must>remove an app's declarations on request, and delete its collections' rows only when the caller asks to purge them</must>
 </rule>
+
+<rule id="magpie_apps_apps_methods" refs="system.server">
+<must>offer each `Apps` method of `magpie.apps` as its declaration gives it: `declare` at `use` applies a declaration: new collections, fields, indexes and settings are added, and a change that would lose data fails with failed_precondition naming it; `get` at `use` answers one app, by namespace; `list` at `use` answers every app that declared itself; `remove` at `manage` removes an app: its collections stop being served and its settings declared</must>
+</rule>

@@ -67,3 +67,7 @@ or goes is removed.
 <rule id="live_without_signal" refs="system.backend">
 <must>look for changes to a live query's collection at least every 2 seconds, also when no signal comes</must>
 </rule>
+
+<rule id="magpie_data_live_methods" refs="system.server">
+<must>offer each `Live` method of `magpie.data` as its declaration gives it: `changes` at `use` answers every change of the caller's own collections, from a position, until the caller ends the call; `live` at `use` answers a query whose result stays current: its first page, then each change, until the caller ends the call</must>
+</rule>

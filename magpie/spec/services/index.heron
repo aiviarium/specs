@@ -2,6 +2,7 @@ include(
   "./services.heron.md",
   "./access.heron.md",
   "./secrets.heron.md",
+  "./audit.heron.md",
   "./documents.heron.md",
   "./notifications.heron.md",
 )

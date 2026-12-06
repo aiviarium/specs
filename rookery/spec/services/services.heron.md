@@ -84,3 +84,15 @@ specs and their revisions, `Deploys` for what runs, and `Volumes` for the host's
 <rule id="removed_service_volumes" refs="system.server">
 <must>remove with a service the named volumes it mounts that no other service mounts, unless the call says to keep them, or, when it doesn't say, the volume's record does</must>
 </rule>
+
+<rule id="rookery_services_deploys_methods" refs="system.server">
+<must>offer each `Deploys` method of `rookery.services` as its declaration gives it: `deploy` at `use` renders a revision to a Compose file, resolves its secrets and brings it up on the host, as a job; `logs` at `use` answers a service's container logs, then new lines with follow; `restart` at `use` restarts a service's containers, as a job; `rollback` at `use` deploys an earlier revision, as a job; `start` at `use` starts a service's containers, as a job; `status` at `use` answers how a service is doing, read from its host now; `stop` at `use` stops a service's containers, as a job; `terminal` at `use` answers where and how to open a shell in a service's container</must>
+</rule>
+
+<rule id="rookery_services_services_methods" refs="system.server">
+<must>offer each `Services` method of `rookery.services` as its declaration gives it: `create` at `use` makes a service at revision 1, not deployed; `get` at `use` answers one service; `hosts` at `use` answers the hosts whose profile holds docker/engine, online or not, that the caller may make services on; `list` at `use` answers the services the caller may view, by name; `put` at `use` saves a new revision of a service's spec; `remove` at `use` takes a service down on its host and forgets it with its revisions, as a job; `revision` at `use` answers one revision; `revisions` at `use` answers a service's revisions, newest first; `update` at `use` renames a service</must>
+</rule>
+
+<rule id="rookery_services_volumes_methods" refs="system.server">
+<must>offer each `Volumes` method of `rookery.services` as its declaration gives it: `create` at `use` makes a volume labelled as Rookery's on a host; `get` at `use` answers one volume, measured; `list` at `use` answers a host's volumes, by name; `prune` at `use` removes Rookery's volumes on a host that nothing mounts and no service's deployed revision names, and answers their names; `remove` at `use` removes a volume; `update` at `use` changes whether a volume is kept</must>
+</rule>

@@ -66,3 +66,7 @@ settings, without Magpie declaring the key or knowing which clients exist.
 <rule id="device_layer_stays" refs="system.client">
 <must>keep window and layout state that belongs to one device on that device, never in Magpie's settings</must>
 </rule>
+
+<rule id="magpie_settings_settings_methods" refs="system.server">
+<must>offer each `Settings` method of `magpie.settings` as its declaration gives it: `get` at `use` answers a setting as it resolves for the caller; `list` at `use` answers every setting of a namespace as it resolves for the caller; `namespaces` at `use` answers the namespaces that declare settings, Magpie's first; `reset` at `use` takes a value at a layer away; `set` at `use` sets a value at a layer</must>
+</rule>

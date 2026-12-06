@@ -53,3 +53,15 @@ trusts two roots, and each signs certificates for some groups only.
 <when>a host was offline past its certificate's expiry</when>
 <must>leave the mesh until it is enrolled again</must>
 </rule>
+
+<rule id="rookery_mesh_ca_methods" refs="system.server">
+<must>offer each `Ca` method of `rookery.mesh` as its declaration gives it: `certificates` at `manage` answers the certificates Rookery signed; `status` at `use` answers the CAs, the overlay network and how many certificates are valid</must>
+</rule>
+
+<rule id="rookery_mesh_invites_methods" refs="system.server">
+<must>offer each `Invites` method of `rookery.mesh` as its declaration gives it: `invite` at `manage` makes an invite for a person's machine; `list` at `manage` answers the invites that still work</must>
+</rule>
+
+<rule id="rookery_mesh_join_methods" refs="system.server">
+<must>offer each `Join` method of `rookery.mesh` as its declaration gives it: `join` at `use` redeems an invite: signs a certificate for the caller's public key and says how to reach the hub; `renew` at `use` signs a new certificate for the calling host or person, whose address and groups Rookery knows</must>
+</rule>

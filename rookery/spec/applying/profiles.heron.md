@@ -54,3 +54,7 @@ actions and the provisioner types it offers.
 <rule id="secrets_delivered" refs="system.server">
 <must>deliver a feature's secret configuration fields with the apply, from the seal into the feature's task variables over the apply's own request and nowhere else, and keep them out of the host's record, every facet's state, a feature service's `ROOKERY_CONFIG`, and every log, job result and event</must>
 </rule>
+
+<rule id="rookery_profiles_profiles_methods" refs="system.server">
+<must>offer each `Profiles` method of `rookery.profiles` as its declaration gives it: `check` at `use` answers what is wrong with a profile; an empty list means it is valid; `get` at `use` answers a host's current profile; `put` at `use` stores a new revision of a host's profile</must>
+</rule>

@@ -30,3 +30,7 @@ A [level](#services.access.level) a principal or a group holds on a resource, su
 <must_not>map a network address to a principal</must_not>
 <then>Sparrow decides who is who and who may call what</then>
 </rule>
+
+<rule id="magpie_access_access_methods" refs="system.server">
+<must>offer each `Access` method of `magpie.access` as its declaration gives it: `filter` at `use` answers those of some resources the caller holds a level on, in one call; `grant` at `use` grants a principal a level on a resource; `grants` at `use` answers who holds what on a resource; `level` at `use` answers the level the caller holds on a resource; `level_of` at `use` answers the level another principal holds on a resource; `revoke` at `use` takes a principal's grant on a resource away, and ends its open streams there</must>
+</rule>

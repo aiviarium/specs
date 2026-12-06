@@ -95,3 +95,23 @@ personal to its owner or shared with everyone who may view the space.
 <rule id="live_watch" refs="system.server">
 <must>stream matching issues first as a snapshot, then each issue created or changed and the id of each issue deleted or no longer matching without missing any committed change, and restart with a fresh snapshot whenever a grant change alters which spaces the caller may view</must>
 </rule>
+
+<rule id="magpie_issues_comments_methods" refs="system.server">
+<must>offer each `Comments` method of `magpie.issues` as its declaration gives it: `comment` at `use` writes a comment, and tells those subscribed and those it mentions; `comments` at `use` answers an issue's comments, oldest first; `delete_comment` at `use` deletes a comment and its answers; `edit_comment` at `use` changes a comment's text</must>
+</rule>
+
+<rule id="magpie_issues_cycles_methods" refs="system.server">
+<must>offer each `Cycles` method of `magpie.issues` as its declaration gives it: `create_cycle` at `use` makes a cycle, numbered in its space; `cycles` at `use` answers a space's cycles, by number; `delete_cycle` at `use` deletes a cycle; its issues keep going without one; `update_cycle` at `use` changes a cycle</must>
+</rule>
+
+<rule id="magpie_issues_issues_methods" refs="system.server">
+<must>offer each `Issues` method of `magpie.issues` as its declaration gives it: `create` at `use` makes an issue, numbered in its space; `delete` at `use` deletes an issue with its comments, activity and description; `get` at `use` answers one issue; `history` at `use` answers what happened to an issue, oldest first; `list` at `use` answers the issues that match, in an order; `move` at `use` moves an issue in the manual order, and to a state; `relate` at `use` adds a relation between two issues; `states` at `use` answers a space's workflow states, in order, from its settings; `subscribe` at `use` tells the caller of the issue's changes from now on; `unrelate` at `use` takes a relation away; `unsubscribe` at `use` stops telling the caller of the issue's changes; `update` at `use` changes an issue; `watch` at `use` answers the issues that match, then each change to them, until the caller ends the call</must>
+</rule>
+
+<rule id="magpie_issues_labels_methods" refs="system.server">
+<must>offer each `Labels` method of `magpie.issues` as its declaration gives it: `create_label` at `use` makes a label; `delete_label` at `use` deletes a label and takes it off its issues; `labels` at `use` answers a space's labels, by name; `update_label` at `use` changes a label</must>
+</rule>
+
+<rule id="magpie_issues_views_methods" refs="system.server">
+<must>offer each `Views` method of `magpie.issues` as its declaration gives it: `delete_view` at `use` deletes a view: its owner, or manage on the space for a shared one; `save_view` at `use` saves a view, new or changed; `views` at `use` answers a space's shared views and the caller's own, by name</must>
+</rule>
