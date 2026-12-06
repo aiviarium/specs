@@ -37,6 +37,14 @@
 <then>Parrot keeps no registry of its own beside the CLI's, and a server set up in the CLI shows in Crow as it is</then>
 </rule>
 
+<rule id="context_from_cli" refs={[system.provider, any_agent_cli]}>
+<must>report what fills a session's context window only as its CLI reports it, and never estimate a count or a breakdown itself</must>
+</rule>
+
+<rule id="compact_through_cli" refs={[system.provider, any_agent_cli]}>
+<must>compact a session's context only through the CLI's own command or request</must>
+</rule>
+
 <rule id="status_from_the_cli" refs={[system.provider, any_agent_cli]}>
 <must>take whether a CLI is signed in from the CLI's own status command, and never from a key variable in the environment, and never by calling the model provider with a key</must>
 <then>the service doesn't use a credential on its own, and a provider is `ready` only when the CLI says it can work</then>
@@ -58,7 +66,7 @@
 </rule>
 
 <rule id="provider_features" refs={[system.provider, any_agent_cli]}>
-<must>give a provider only the features its CLI has, from `steer`, `interrupt`, `resume`, `attach`, `follow`, `images`, `files`, `liveModel`, `liveEffort`, `liveMode`, `usage` and `mcp`</must>
+<must>give a provider only the features its CLI has, from `steer`, `interrupt`, `resume`, `attach`, `follow`, `images`, `files`, `liveModel`, `liveEffort`, `liveMode`, `usage`, `mcp`, `context` and `compact`</must>
 </rule>
 
 <rule id="provider_commands" refs={[system.provider, any_agent_cli]}>

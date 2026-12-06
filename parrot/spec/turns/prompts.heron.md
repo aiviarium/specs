@@ -37,6 +37,11 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 <must>run a paused queue on request through `parrot.agents` `Sessions.resume`: start the CLI again when it doesn't run, send the first prompt, and fail with `failed_precondition` when no prompt waits and with the reason when the agent does not take the prompt</must>
 </rule>
 
+<rule id="resume_at" refs={[system.runtime, steerable_turns]}>
+<must>run a session's paused queue at the time set through `parrot.agents` `Sessions.resumeAt`, as `Sessions.resume` does; cancel it when a prompt is sent, a resume, a stop or a removal comes first; and keep it across a service restart</must>
+<then>a resume set for a limit's reset never switches accounts or providers</then>
+</rule>
+
 <rule id="unqueue" refs={[system.runtime, steerable_turns]}>
 <must>on `parrot.agents` `Sessions.unqueue`, take a queued prompt out of the queue on request and mark its item `cancelled`, and fail with `failed_precondition` when the prompt was already sent</must>
 </rule>
