@@ -19,6 +19,11 @@
 <then>a busy database costs a delay, not the changes of a moment, and never ends the service</then>
 </rule>
 
+<rule id="defaults_resolve" refs={[system.store, sessions.durable_sessions]}>
+<must>keep defaults for new sessions per provider and level, and resolve each field and option key for a session's folder from the nearest project at or above it, then the machine's, letting fields given when the session starts win</must>
+<then>a machine can set a default once, a project can change one field, and a person can still choose another for one session</then>
+</rule>
+
 <rule id="queue_requests_kept" refs={[system.store, sessions.durable_sessions]}>
 <must>keep with each session its queue of prompts, in order and with their attachments and context, its requests with their states, and the sequence number of its last change, and write a change to them together with that sequence number, in one transaction</must>
 <then>a restart never finds a queue, a request or a sequence number that disagrees with the others</then>
