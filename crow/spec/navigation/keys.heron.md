@@ -32,6 +32,10 @@ edit modes) where pressing Escape closes only the newest layer.
 <then>the first matching command in list order runs</then>
 </rule>
 
+<rule id="region_focus" refs={[system.shell, navigation.one_nav_tree]}>
+<must>move focus to the next region on F6 and the previous on Shift+F6, among the side bar, the head bar, the page, the inspector and the composer where shown, returning to the element last focused in that region</must>
+</rule>
+
 <rule id="shortcuts_page" refs={[system.shell, navigation.one_nav_tree]}>
 <must>offer a Keyboard shortcuts settings page grouping commands by their group, showing each binding as a chord chip that records the next chord (Escape cancels and Backspace removes it), with Reset to default and Remove shortcut, a search field, and a warning on a binding shared with another command</must>
 </rule>
