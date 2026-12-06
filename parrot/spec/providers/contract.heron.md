@@ -22,6 +22,16 @@
 <must>tell a running session once when a window of its provider's limits reaches 80 percent, once at 90 percent and once when it is reached, with when it resets, and never switch accounts or retry by itself because of a limit</must>
 </rule>
 
+<rule id="approval_rules_from_cli" refs={[system.provider, any_agent_cli]}>
+<must>offer to allow for the session or always only what the CLI itself proposes for the request, and pass the choice back through the CLI's own answer, so that the rule is kept where the CLI keeps its rules</must>
+<then>a rule a person allows in Crow is the same rule the CLI would have written, and nothing bypasses the CLI's permissions</then>
+</rule>
+
+<rule id="approval_changed_command" refs={[system.provider, any_agent_cli]}>
+<while>the CLI takes a changed command in its answer to an approval</while>
+<must>let a person change the command before allowing it, and run the changed one only</must>
+</rule>
+
 <rule id="status_from_the_cli" refs={[system.provider, any_agent_cli]}>
 <must>take whether a CLI is signed in from the CLI's own status command, and never from a key variable in the environment, and never by calling the model provider with a key</must>
 <then>the service doesn't use a credential on its own, and a provider is `ready` only when the CLI says it can work</then>
