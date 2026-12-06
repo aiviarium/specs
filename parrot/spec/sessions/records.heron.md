@@ -20,3 +20,7 @@ provider with the `attach` feature can read them.
 <rule id="prompt_takes_over" refs={[system.provider, durable_sessions]}>
 <must>stop following an attached session when a prompt comes for it, and resume it in a CLI of the service</must>
 </rule>
+
+<rule id="search_sessions" refs={[system.store, durable_sessions]}>
+<must>answer `parrot.agents` `Sessions.search` with the sessions whose title or item text has every word of the query, words matched by prefix and without regard to case, the best match first, each with the matching item and a passage of about twenty words around the match, after the query's provider, folder and label conditions</must>
+</rule>
