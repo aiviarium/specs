@@ -2,6 +2,7 @@ include(
   "./facet.heron.md",
   "./connection.heron.md",
   "./store.heron.md",
+  "./mirror.heron.md",
   "./interface.heron.md",
 )
 
