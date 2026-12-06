@@ -7,6 +7,40 @@ is in flight, manages queued messages and displays approvals and questions inlin
 <must>send on Enter, insert a newline on Shift+Enter, strip pasted rich markup to plain text, treat inline command or mention chips as atomic tokens (keeping the caret outside chips and removing a whole chip on one Backspace), and anchor trigger menus as popovers on desktop and full-width sheets above the composer on phones</must>
 </rule>
 
+<rule id="paste_chips" refs={[system.kit, phones_first]}>
+<must>turn a plain-text paste over a set number of lines or characters into one Pasted text chip holding the text, expand it on click or Enter or Space, and paste inline with Mod+Shift+V</must>
+<then>the sent prompt includes the chip's whole text</then>
+</rule>
+
+<rule id="prompt_recall_and_search" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>recall earlier prompts with ArrowUp and ArrowDown from the field's start and end, and open a Ctrl+R search list that filters the earlier prompts, moves with the arrow keys, puts one back with Enter and closes with Escape</must>
+<then>Ctrl+R again moves to the next older match</then>
+</rule>
+
+<rule id="send_the_other_way" refs={[system.agents_ui, agents.agent_sessions]}>
+<while>a turn runs</while>
+<must>send to the other of queue and steer on Mod+Enter, queue from interrupt, and the chosen way when the other isn't offered; name the chord and the other way in the delivery selector</must>
+</rule>
+
+<rule id="command_argument_hints" refs={[system.kit, agents.agent_sessions]}>
+<must>show a command's argument hint as muted ghost text after one command chip and spaces, outside the value and hidden from assistive technology, and read it through the field's description</must>
+</rule>
+
+<rule id="draft_stash" refs={[system.kit, phones_first]}>
+<must>stash the composer's value, chips included, on Ctrl+S or Cmd+S, show a Draft stashed pill with Restore, return the stash after the next send, and swap the stash with the field on Restore</must>
+<then>leave the browser's save dialog alone except while focus is in the composer, and let an app keep one stash per session</then>
+</rule>
+
+<rule id="session_mentions" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>group other sessions on the same machine and workspace in the `@` menu newest first (at most 20), and when a picked session is sent add its last 40 items' last assistant text, cut at 16 KiB, to the prompt as context</must>
+<then>a history read that fails is a warning and doesn't block the prompt</then>
+</rule>
+
+<rule id="stop_and_clear_queue" refs={[system.agents_ui, agents.agent_sessions]}>
+<while>a turn runs and prompts wait in the queue</while>
+<must>offer Stop and clear the queue in the queue's menu, confirm with the number of prompts, then interrupt and take out each queued prompt in order</must>
+</rule>
+
 <rule id="agent_commands_menu" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>populate the composer's `/` trigger menu from the active agent provider's declared commands and skills so a prompt starting with `/name` invokes the chosen command or skill</must>
 </rule>
