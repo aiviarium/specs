@@ -181,6 +181,10 @@ sessions and live conversations.
 <must>split a session's Terminal tab into two terminals side by side, choosing a tab into the focused one</must>
 </rule>
 
+<rule id="terminal_fix" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>send a terminal's selection, or its last lines, to the session's agent with a request to fix what failed, from the terminal's Fix with the agent</must>
+</rule>
+
 <rule id="session_checkout" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>show the branch or worktree a session works in and how many paths changed, reading `rookery.vcs` `Repository.info` and `WorkingCopy.status` through the host's provider and falling back to the branch the session started on, badge a checkout that is a worktree, and read it again after a turn ends</must>
 </rule>
