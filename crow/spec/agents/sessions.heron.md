@@ -17,7 +17,7 @@ sessions and live conversations.
 </rule>
 
 <rule id="start_in_background" refs={[system.agents_ui, agents.agent_sessions]}>
-<must>start the session in the background on Mod+Shift+Enter in the start dialog's first message, or with Start in background once a first message is typed; the dialog remains open with the same machine, folder, agent and settings, the message is cleared and focused, and a toast confirms the start and opens the session</must>
+<must>start the session in the background on Mod+Shift+Enter in the first message of the start dialog, or with Start in background once a first message is typed; the dialog remains open with the same machine, folder, agent and settings, the message is cleared and focused, and a toast confirms the start and opens the session</must>
 <then>Mod+Enter still starts the session and opens it</then>
 </rule>
 
