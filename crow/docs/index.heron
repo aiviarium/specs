@@ -40,6 +40,7 @@ site {
   group("Specification") {
     area(crow.principles)
     area(crow.navigation)
+    area(crow.inspector)
     area(crow.customisation)
     area(crow.widgets)
     area(crow.console)
