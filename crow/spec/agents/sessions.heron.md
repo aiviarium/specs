@@ -177,6 +177,10 @@ sessions and live conversations.
 <must>offer, for an idle Claude Code or Codex session, to continue it in its own CLI in a new terminal of the session, resumed on the same conversation, and show above the composer while that terminal runs</must>
 </rule>
 
+<rule id="terminal_split" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>split a session's Terminal tab into two terminals side by side, choosing a tab into the focused one</must>
+</rule>
+
 <rule id="session_checkout" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>show the branch or worktree a session works in and how many paths changed, reading `rookery.vcs` `Repository.info` and `WorkingCopy.status` through the host's provider and falling back to the branch the session started on, badge a checkout that is a worktree, and read it again after a turn ends</must>
 </rule>
