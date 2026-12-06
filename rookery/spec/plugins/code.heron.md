@@ -1,7 +1,12 @@
 # Server and client code {#code}
 
 <rule id="worker_per_plugin" refs="system.plugin_runtime">
-<must>run each plugin's server code apart from the others' and from the server's</must>
+<must>run each third-party plugin's server code in a process of its own, with an emptied environment, apart from the others' and from the server's, and keep a built-in host half as a worker until documents leave Rookery</must>
+<then>a plugin's crash ends only its own process</then>
+</rule>
+
+<rule id="doctable_token" refs="system.plugin_runtime">
+<must>answer `rookery.doctable` only for the built-in documents, by a token made at each start and given to that worker alone, and refuse a call without it with permission denied</must>
 </rule>
 
 <rule id="tokens_per_call" refs="system.plugin_runtime">
