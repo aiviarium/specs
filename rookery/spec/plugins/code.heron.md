@@ -1,7 +1,7 @@
 # Server and client code {#code}
 
 <rule id="worker_per_plugin" refs="system.plugin_runtime">
-<must>run each third-party plugin's server code in a process of its own, with an emptied environment, apart from the others' and from the server's, and keep a built-in host half as a worker until documents move to Magpie</must>
+<must>run each third-party plugin's server code in a process of its own, with an emptied environment, apart from the others' and from the server's, and keep a built-in host half as a worker until documents leave Rookery</must>
 <then>a plugin's crash ends only its own process</then>
 </rule>
 
