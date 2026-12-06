@@ -28,6 +28,30 @@ sessions and live conversations.
 <must>render user prompts, safe Markdown responses (permitting only web and mail links and never injecting raw HTML), collapsible tool steps that reveal output on press, changed files as diffs, and any unknown future item kind as a generic step</must>
 </rule>
 
+<rule id="turn_timers" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>time each turn as "Working for" while it runs and "Worked for" once it ends, and time each reasoning step as "Thought for"</must>
+</rule>
+
+<rule id="folded_step_runs" refs={[system.agents_ui, quiet_ui]}>
+<must>fold two or more finished steps under one summary row that counts their failures and expands to the steps</must>
+</rule>
+
+<rule id="message_bars" refs={[system.agents_ui, quiet_ui]}>
+<must>give each prompt and ended reply a bar with Copy and the time, and each ended reply its model, usage and stop when it wasn't a normal end; show the bar only on hover or focus, except always on the last reply and on touch</must>
+</rule>
+
+<rule id="zen_mode" refs={[system.agents_ui, phones_first]}>
+<must>offer a zen mode that hides tool steps and changed files while keeping prose, notes and reply bars, remembered per device</must>
+</rule>
+
+<rule id="transcript_export" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer copying and downloading the transcript as Markdown, leaving out queued prompts and reasoning text</must>
+</rule>
+
+<rule id="jump_to_latest" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>while the reader is scrolled away from the end, show Jump to latest with a mark when new replies arrive, and make End jump there</must>
+</rule>
+
 <rule id="session_terminal" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>find the session's terminal among the host's sessions with `rookery.host` `Sessions.list` as the newest running terminal labelled with the session, join it with `Sessions.attach` as a viewer who types, show its title and the program's status word, offer to open a terminal in the session's workspace with `Terminals.run` and the session's label when there is none, join again after a dropped stream while the terminal still runs, and say when it ended with a way to find another</must>
 </rule>
