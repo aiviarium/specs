@@ -179,6 +179,8 @@ sessions and live conversations.
 
 <rule id="terminal_split" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>split a session's Terminal tab into two terminals side by side, choosing a tab into the focused one</must>
+</rule>
+
 <rule id="terminal_fix" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>send a terminal's selection, or its last lines, to the session's agent with a request to fix what failed, from the terminal's Fix with the agent</must>
 </rule>
