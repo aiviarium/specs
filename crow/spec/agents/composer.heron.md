@@ -94,3 +94,7 @@ is in flight, manages queued messages and displays approvals and questions inlin
 <rule id="composer_cite" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>cite the selected text of a file, diff, terminal or the transcript in the composer on Mod+L, labelled with its file and lines where known</must>
 </rule>
+
+<rule id="composer_outbox" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>keep a message sent while the hub can't be reached in an outbox on the device, show it as waiting in the conversation with Cancel and Send now, and send it in order once the connection is back</must>
+</rule>
