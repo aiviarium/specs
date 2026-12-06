@@ -176,3 +176,7 @@ sessions and live conversations.
 <rule id="loading_skeletons" refs={[system.agents_ui]}>
 <must>show the sessions list, a chat's transcript and the inspector's Changes and Files tabs as skeletons of their layout while their first data loads</must>
 </rule>
+
+<rule id="batched_updates" refs={[system.agents_ui]}>
+<must>apply a session's streamed updates to the view at most once per frame, and draw a Changes list of more than 200 files windowed</must>
+</rule>
