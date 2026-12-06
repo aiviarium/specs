@@ -63,6 +63,15 @@ sessions and live conversations.
 <must>offer Discard on each file of the uncommitted changes, which after a confirmation puts the file back as it is at HEAD with `WorkingCopy.discard`, deleting it when it is untracked, and reloads the tab</must>
 </rule>
 
+<rule id="changes_hunks" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer Revert on each hunk of an uncommitted file's diff, which takes that hunk back in the working copy and offers Undo, and Stage when the repository stages changes, which stages that hunk alone</must>
+<then>a hunk that no longer applies doesn't change anything and the diff reloads</then>
+</rule>
+
+<rule id="changes_stats" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>show the lines added and removed for each file and in total for the shown changes</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>
