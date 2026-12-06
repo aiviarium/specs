@@ -76,13 +76,22 @@ a manifest, the database's dump, every blob and the sealing key.
 </rule>
 
 <rule id="magpie_server_server_methods" refs="system.server">
-<must>offer each `Server` method of `magpie.server` as its declaration gives it: `check_release` at `manage` reads the release source now, and answers what it found; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off; `status` at `use` answers the version the server runs, and what the last release check found; `upgrade` at `manage` upgrades the server to a release: fetches it, checks it against the release's SHA256SUMS and their signature, dumps the database when Magpie runs it, replaces the program keeping the one before, restarts and rolls back the program and the database if the new one does not come up healthy; `backup` at `manage` writes a [backup](#node.install.backup_archive) into the backups folder and answers its name, size and time; `backups` at `manage` answers them newest first; `restore` at `manage` puts one back</must>
+<must>offer each `Server` method of `magpie.server` as its declaration gives it: `check_release` at `manage` reads the release source now, and answers what it found; `set_auto_upgrade` at `manage` turns upgrading the server by itself on or off; `status` at `use` answers the version the server runs, and what the last release check found; `upgrade` at `manage` upgrades the server to a release: fetches it, checks it against the release's SHA256SUMS and their signature, dumps the database when Magpie runs it, replaces the program keeping the one before, restarts and rolls back the program and the database if the new one does not come up healthy; `backup` at `manage` writes a [backup](#node.install.backup_archive) into the backups folder and answers its name, size and time; `backups` at `manage` answers them newest first; `restore` at `manage` puts one back; `download_backup` at `manage` sends one as a byte stream; `upload_backup` at `manage` keeps one from a byte stream</must>
 </rule>
 
 <rule id="install_over_ssh" refs="system.command_line">
 <when>the install names a server as `USER@ADDRESS`</when>
 <must>run from the client with the operator's SSH key: read the server's system and architecture, copy Magpie's release program for it over SSH after checking it against the release's SHA256SUMS and their signature, and run `magpie server install` there with the same answers, streaming its output; with `--plan`, print the steps and change nothing</must>
 <then>an operator without a shell on the server installs Magpie from their own computer</then>
+</rule>
+
+<rule id="download_backup" refs="system.server">
+<must>send a backup from the server's backups folder as a byte stream when `magpie.server` asks for it, naming the backup's record first, and refuse a name that is not one there</must>
+</rule>
+
+<rule id="upload_backup" refs="system.server">
+<must>keep a backup from a byte stream in the server's backups folder, refusing a name that is there already or isn't `magpie-backup-\<UTC time>.tar.gz`, writing it as `<name>.part` and renaming it only when every byte it said arrived, and answer the backup it kept</must>
+<then>a client moves a backup between servers without a shell</then>
 </rule>
 
 <rule id="backup" refs="system.command_line">
