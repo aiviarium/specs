@@ -34,7 +34,7 @@ sessions and live conversations.
 </rule>
 
 <rule id="session_directory_and_actions" refs={[system.agents_ui, quiet_ui]}>
-<must>keep the sessions list live across machines via a reconnecting watch, mark only sessions that are active or waiting on a person (leaving idle sessions unmarked), and offer Rename, Stop and Remove in each session's menu</must>
+<must>keep the sessions list live across machines via a reconnecting watch, and reconnect at once when the device comes back online or the page becomes visible, mark only sessions that are active or waiting on a person (leaving idle sessions unmarked), and offer Rename, Stop and Remove in each session's menu</must>
 </rule>
 
 <rule id="session_row_stats" refs={[system.agents_ui, agents.agent_sessions]}>
