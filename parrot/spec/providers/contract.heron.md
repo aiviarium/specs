@@ -32,6 +32,11 @@
 <must>let a person change the command before allowing it, and run the changed one only</must>
 </rule>
 
+<rule id="mcp_from_cli" refs={[system.provider, any_agent_cli]}>
+<must>report a session's MCP servers, their state and tools only as its CLI reports them, and enable, disable or reconnect a server only through the CLI's own requests or configuration</must>
+<then>Parrot keeps no registry of its own beside the CLI's, and a server set up in the CLI shows in Crow as it is</then>
+</rule>
+
 <rule id="status_from_the_cli" refs={[system.provider, any_agent_cli]}>
 <must>take whether a CLI is signed in from the CLI's own status command, and never from a key variable in the environment, and never by calling the model provider with a key</must>
 <then>the service doesn't use a credential on its own, and a provider is `ready` only when the CLI says it can work</then>
@@ -53,7 +58,7 @@
 </rule>
 
 <rule id="provider_features" refs={[system.provider, any_agent_cli]}>
-<must>give a provider only the features its CLI has, from `steer`, `interrupt`, `resume`, `attach`, `follow`, `images`, `files`, `liveModel`, `liveEffort`, `liveMode` and `usage`</must>
+<must>give a provider only the features its CLI has, from `steer`, `interrupt`, `resume`, `attach`, `follow`, `images`, `files`, `liveModel`, `liveEffort`, `liveMode`, `usage` and `mcp`</must>
 </rule>
 
 <rule id="provider_commands" refs={[system.provider, any_agent_cli]}>
