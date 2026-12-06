@@ -37,6 +37,25 @@ sessions and live conversations.
 <then>a reference outside the session's folder, or climbing out of it, stays text, and Mermaid and KaTeX load only with a block that needs them</then>
 </rule>
 
+<rule id="plan_review" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>draw a proposed plan's open approval in its card, with Start answering the request's allow choice and Revise answering the other choice with the text a person writes, and leave that request out of the requests list while the plan is in the transcript</must>
+<then>the card shows an accepted plan as Accepted and a revised one as Revised with no controls, and both answers are busy until they settle</then>
+</rule>
+
+<rule id="html_preview" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>show HTML and SVG fences as source until a person asks to preview them, then draw them in a frame sandboxed only with `allow-scripts`, with no referrer, a policy that allows inline script and style and only data images and fonts, and a fixed 320 or 640 px height</must>
+<then>the policy is the first thing in the frame's document, and the frame doesn't load anything from the network</then>
+</rule>
+
+<rule id="run_snippets" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer Run in terminal on shell snippets when the session's machine has terminals, running the fence's whole text (a console's `$ ` and `# ` lines without their prompt) in the session's terminal, opening one when there is none, and bringing the terminal into view</must>
+<then>a failure is said in a toast</then>
+</rule>
+
+<rule id="approval_feedback" refs={[system.agents_ui, quiet_ui]}>
+<must>offer a denial with feedback in an approval's chevron menu, sending the text with the deny choice, and when an approval's command may be edited show it in a monospace field marked Edited when it differs, sending the command with the allow choice only when it changed</must>
+</rule>
+
 <rule id="turn_timers" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>time each turn as "Working for" while it runs and "Worked for" once it ends, and time each reasoning step as "Thought for"</must>
 </rule>
