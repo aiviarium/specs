@@ -165,6 +165,10 @@ sessions and live conversations.
 <must>show the local server addresses a session's terminal printed as links in its head, opening them in the browser for a session on the same computer</must>
 </rule>
 
+<rule id="cli_handoff" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer, for an idle Claude Code or Codex session, to continue it in its own CLI in a new terminal of the session, resumed on the same conversation, and show above the composer while that terminal runs</must>
+</rule>
+
 <rule id="session_checkout" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>show the branch or worktree a session works in and how many paths changed, reading `rookery.vcs` `Repository.info` and `WorkingCopy.status` through the host's provider and falling back to the branch the session started on, badge a checkout that is a worktree, and read it again after a turn ends</must>
 </rule>
