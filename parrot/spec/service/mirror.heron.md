@@ -19,3 +19,8 @@
 <while>the hub offers no Magpie</while>
 <must>work as before, and say once in its log that it keeps no mirror</must>
 </rule>
+
+<rule id="inbox_notices" refs={[system.store, sessions.durable_sessions]}>
+<must>tell the principal that started a session, in their Magpie inbox when the hub offers Magpie's notifications interface, when its agent goes from no request to one waiting (once per request), when its error appears or changes (once per message), and when a turn that ran two minutes or more ends without one (once per turn), titled with the session and what happened, with a link to the session and the session in the data; without the interface, send nothing and say once in its log</must>
+<then>a person hears of an agent that needs them, failed or finished while they are away from the terminal</then>
+</rule>
