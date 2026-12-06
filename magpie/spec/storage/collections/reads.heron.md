@@ -117,7 +117,7 @@ A longest run of Unicode letters and digits in a text, compared after case foldi
 </rule>
 
 <rule id="aggregate_against_row" refs="system.backend">
-<must>let an aggregate join the rows of one other collection of the same app that refer to the same row by a ref field as each row does, as far as the caller may read them, compare a field of each row with one of the joined row's by `eq`, `lt`, `lte`, `gt` or `gte`, and group by that reference; a row with no joined row is left out</must>
+<must>let an aggregate join the rows of one other collection of the same app that refer to the same row by a ref field as each row does, as far as the caller may read them and as the join's own filter matches, compare a field of each row with one of the joined row's by `eq`, `lt`, `lte`, `gt` or `gte`, and group by that reference; a row with no joined row is left out</must>
 <then>a count per referenced row, such as the unread messages of each conversation against the caller's read row, is one read</then>
 </rule>
 
