@@ -3,6 +3,7 @@ include(
   "./enrolment.heron.md",
   "./updates.heron.md",
   "./remote_desktop.heron.md",
+  "./desktop_tools.heron.md",
   "./memory.heron.md",
 )
 
