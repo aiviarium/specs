@@ -51,6 +51,11 @@ sessions and live conversations.
 <then>the policy is the first thing in the frame's document, and the frame doesn't load anything from the network</then>
 </rule>
 
+<rule id="chart_renders" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>draw `vega-lite` fences as SVG charts with Vega's expression interpreter rather than generated code, a loader that refuses every URL and file, no action menu, and the page's light or dark theme, with their source a click away</must>
+<then>a fence that isn't valid JSON, names data by URL or fails to draw shows its source with "Couldn't draw this chart", and Vega loads only with a block that needs it</then>
+</rule>
+
 <rule id="run_snippets" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer Run in terminal on shell snippets when the session's machine has terminals, running the fence's whole text (a console's `$ ` and `# ` lines without their prompt) in the session's terminal, opening one when there is none, and bringing the terminal into view</must>
 <then>a failure is said in a toast</then>
