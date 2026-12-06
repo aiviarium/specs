@@ -72,6 +72,10 @@ sessions and live conversations.
 <must>show the lines added and removed for each file and in total for the shown changes</must>
 </rule>
 
+<rule id="changes_comments" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>let the person comment on selected lines of a diff in the Changes tab, keep the comments with the session until sent, and send them to the agent as one review with each comment's file, lines and excerpt</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>
