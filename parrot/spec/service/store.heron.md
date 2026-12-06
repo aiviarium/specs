@@ -55,6 +55,6 @@
 </rule>
 
 <rule id="store_migrates" refs={[system.store, sessions.durable_sessions]}>
-<must>record the version of its schema in the database, and bring an older database to the current version when it opens it, in one transaction, before it serves</must>
-<then>an upgrade keeps every session, and a failed migration leaves the database as it was</then>
+<must>record the version of its schema in the database, and bring an older database to the current version when it opens it, one version at a time, each step in one transaction, before it serves</must>
+<then>an upgrade keeps every session, and a failed step leaves the database at the last version it reached</then>
 </rule>
