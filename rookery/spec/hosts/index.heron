@@ -3,6 +3,7 @@ include(
   "./enrolment.heron.md",
   "./updates.heron.md",
   "./remote_desktop.heron.md",
+  "./memory.heron.md",
 )
 
 | Hosts: the machines Rookery manages, the daemon on each of them, and how a machine becomes
