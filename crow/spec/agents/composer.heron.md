@@ -61,6 +61,15 @@ is in flight, manages queued messages and displays approvals and questions inlin
 <must>populate the composer's `/` trigger menu from the active agent provider's declared commands and skills so a prompt starting with `/name` invokes the chosen command or skill</must>
 </rule>
 
+<rule id="chat_commands" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>offer `/copy` and `/export` in the composer's `/` menu, copying the conversation as Markdown or saving it as a Markdown file as the chat's menu does, without sending anything to the agent, and leave the agent's own commands of those names out of the menu</must>
+</rule>
+
+<rule id="shell_commands" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>run a message that starts with `!` as a shell command in the session's terminal, as Run in terminal does, without sending it to the agent, and say in a toast when the machine has no terminals</must>
+<then>files attached stay attached for the next message</then>
+</rule>
+
 <rule id="session_configuration_choices" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer model, effort (filtered to what the chosen model supports) and mode selectors in the composer whenever the provider has multiple choices, applying changes through session configuration and showing an informational toast if the provider applies a non-live change only when the agent restarts</must>
 </rule>
