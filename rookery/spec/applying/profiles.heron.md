@@ -15,6 +15,18 @@ actions and the provisioner types it offers.
 <must>apply a host on the host itself, from a bundle the server streams to it, and stream the run's output back as the job's log</must>
 </rule>
 
+<rule id="profile_revision" refs="system.server">
+<must>answer a host's profile as it was at the revision a call names, when `rookery.profiles` is asked for `get_revision`, which needs `use` on the host, and answer not found for a revision it has not got</must>
+</rule>
+
+<rule id="profile_history" refs="system.server">
+<must>answer the revisions of a host's profile, newest first, from before the revision a call names or from the newest when it names none, at most the number it asks for, 100 by default and 1000 at most, each with its number, when and who made it, when `rookery.profiles` is asked for `history`, which needs `use` on the host</must>
+</rule>
+
+<rule id="profile_catalogue" refs="system.server">
+<must>answer the host types, the role's settings and the installed plugins' features with what each installs and the facet a client draws its form from, when `rookery.profiles` is asked for `catalogue`, which needs `use`</must>
+</rule>
+
 <rule id="config_checked" refs="system.server">
 <must>check a profile's feature values against each feature's configuration type, filling every declared default, and report problems at the fields they concern</must>
 </rule>

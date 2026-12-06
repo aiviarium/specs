@@ -38,3 +38,15 @@ A [level](#platform.access.level) a principal or a group holds on a resource, su
 <must_not>map an overlay address to a principal</must_not>
 <then>the mesh decides who can reach whom, and Sparrow decides who is who and who may call what</then>
 </rule>
+
+<rule id="access_revoke" refs="system.server">
+<must>take a principal's grant on a resource away and end its open streams there when `rookery.access` is asked for `revoke`, which needs `manage` on the resource, and answer not found when the principal held no grant there</must>
+</rule>
+
+<rule id="access_filter" refs="system.server">
+<must>answer which of the resources a call names, at most 1000, the caller holds at least the level it names on, and answer all of them for an administrator, when `rookery.access` is asked for `filter`, which needs `use`</must>
+</rule>
+
+<rule id="access_level_of" refs="system.server">
+<must>answer the level another principal holds on a resource, absent when it holds none, when `rookery.access` is asked for `level_of`, which needs `manage` on the resource</must>
+</rule>

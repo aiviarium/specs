@@ -36,6 +36,14 @@ trusts two roots, and each signs certificates for some groups only.
 <must>push a blocklist of revoked certificates to every host daemon, which reloads its mesh with it</must>
 </rule>
 
+<rule id="mesh_revoke" refs="system.server">
+<must>put every certificate a call targets, one by fingerprint, every certificate of a host or every certificate of a person, on the blocklist with who revoked it, when and why, and answer the ones newly revoked, when `rookery.mesh` is asked for `revoke`, which needs `manage`; it refuses a target it cannot read, a certificate it has not signed and a target with no valid certificate</must>
+</rule>
+
+<rule id="mesh_revocations" refs="system.server">
+<must>answer the blocklist, each revoked certificate with its host or person, when, by whom and why, when `rookery.mesh` is asked for `revocations`, which needs `manage`, omitting certificates that have expired</must>
+</rule>
+
 <rule id="classical_handshake" refs="system.server">
 <must>run every service of its own on the mesh over TLS or SSH, never plaintext beside DNS</must>
 <rationale>Nebula's handshake (Noise IX with X25519) and its certificates are classical, and Nebula has no setting for a pre-shared key that a post-quantum key exchange could fill. Traffic recorded now could be decrypted later by a quantum computer, so Rookery's own traffic on the mesh relies on the hybrid key exchange of the TLS and SSH inside it. What stays exposed is the mesh's metadata, its DNS names and any plaintext port a profile opens. Rookery takes up a mesh-wide pre-shared key, handed out over the hub, once Nebula supports one.</rationale>
