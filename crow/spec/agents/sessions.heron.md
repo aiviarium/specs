@@ -98,6 +98,8 @@ sessions and live conversations.
 
 <rule id="terminal_tabs" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>show a session's terminals as tabs in its Terminal tab, opening another in the session's folder and closing one from its tab</must>
+</rule>
+
 <rule id="open_in_editor" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer, on the desktop app for a session on the same computer, to open its folder or a file from its Files tab in an installed editor or the file manager, remembering the editor last used</must>
 </rule>
