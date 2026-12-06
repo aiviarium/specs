@@ -18,6 +18,38 @@ another, or a workstation's apply names one.
 <must>answer the load averages, CPU use, memory, swap, mounted filesystems, network interfaces, GPUs and systemd unit counts it reads now, with when it read them and how long since boot, when `rookery.host` is asked for `stats`, which needs `use`</must>
 </rule>
 
+<rule id="host_storage_status" refs="system.host_daemon">
+<must>add to the answer of `rookery.host` `status` the free and total bytes of the root filesystem and, where the host sets a disk quota on the [agent account](#hosts.hosts.agent_account), its used bytes and its limit, and leave the field out when it cannot read them</must>
+</rule>
+
+<rule id="low_storage_event" refs="system.host_daemon">
+<when>it starts, and every 5 minutes after</when>
+<while>the root filesystem has less than 10% or 5 GiB free</while>
+<must>tell `rookery.host` `watch_events` a `low_storage` event with the path, the free bytes and the total bytes once, and tell it again only after the filesystem has had more than 15% free</must>
+</rule>
+
+<rule id="quota_low_event" refs="system.host_daemon">
+<when>it reads the agent account's disk quota, which it does at the same times, and only where the host has the `quota` command</when>
+<while>the account uses 90% or more of its block soft limit, or of its hard limit when there is no soft one</while>
+<must>tell `rookery.host` `watch_events` a `quota_low` event with the filesystem, the bytes left and the limit once, and tell it again only after the account has used less than 85%</must>
+</rule>
+
+<rule id="host_watch_events" refs="system.host_daemon">
+<must>answer, when `rookery.host` is asked for `watch_events`, which needs `use`, first the events whose condition is active, then each event as it begins, until the call ends</must>
+</rule>
+
+<rule id="storage_action" refs="system.host_daemon">
+<must>offer on every host type the feature `host/storage` with an action `storage` that requires `manage`, and answers one line, `LABEL`, `BYTES` and `PATH` separated by tabs, for the agent account's home, `/srv/agent` where it exists, the journal, the package cache, `/tmp`, `/var/tmp` and the ten largest `target` and `node_modules` folders under those homes, then the output of each executable in `/etc/rookery/storage.d`</must>
+</rule>
+
+<rule id="cleanup_action" refs="system.host_daemon">
+<must>offer in `host/storage` an action `cleanup` that requires `manage` and runs as root, so that it works when the agent account is over its quota, and that empties the package cache, trims the journal to 7 days, removes files in `/tmp` and `/var/tmp` older than 3 days that no process holds, and runs each executable in `/etc/rookery/cleanup.d`; it deletes no project, volume or `target` folder, except the `target` folders that hold a `CACHEDIR.TAG` when its input `targets` is true</must>
+</rule>
+
+<rule id="storage_drop_ins" refs="system.host_daemon">
+<must>leave what a feature's caches take to the feature: the feature installs an executable in `/etc/rookery/storage.d` that prints its lines, and one in `/etc/rookery/cleanup.d` that clears them as the agent account, and only for the tools the host's apply installed; the toolchains, Docker and Unity do this, and Unity's `Library` folders are only reported</must>
+</rule>
+
 <rule id="host_exec" refs="system.host_daemon">
 <must>run a program to its end as the [agent account](#hosts.hosts.agent_account) with the arguments, folder, environment and standard input a call gives, and answer its exit status, standard output and error cut to what one message holds, whether that cut them and whether its timeout ended it, when `rookery.host` is asked for `exec`, which needs `use`; it refuses an empty command, and a timeout it is given over an hour is cut to an hour</must>
 </rule>

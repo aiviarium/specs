@@ -32,6 +32,16 @@
 <must>run the feature's script as the agent account, or as root for an action that requires `manage`, with the action's name and its input's fields in their order as arguments, stream its output, and fail the call with failed precondition after the output when the script exits non-zero</must>
 </rule>
 
+<rule id="action_environment" refs="system.host_daemon">
+<when>an action is called</when>
+<must>give its script the names of the agent account and of its home folder in `ROOKERY_AGENT` and `ROOKERY_AGENT_HOME`, whichever account runs it</must>
+</rule>
+
+<rule id="action_temp_dir" refs="system.host_daemon">
+<when>an action is called</when>
+<must>give its script a temporary folder of its own as `TMPDIR`, made under `/var/lib/rookery/tmp`, which is root's and mode 0711, owned by the account that runs the script and removed when the script ends, so that nothing Rookery runs writes to the agent account's home</must>
+</rule>
+
 <rule id="dynamic_choices" refs="system.host_daemon">
 <must>offer a field's choices from the output lines of the action of the same feature it names, once the feature is applied</must>
 </rule>
