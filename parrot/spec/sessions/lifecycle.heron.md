@@ -46,6 +46,23 @@ title, labels, a state and the sequence number of its last change.
 <must>on `parrot.agents` `Sessions.remove`, stop the session and forget it, and leave the provider's own record of it alone, so that nothing still under way, such as a refresh of its checkout, brings it back or announces it</must>
 </rule>
 
+<rule id="turn_checkpoints" refs={[system.runtime, durable_sessions]}>
+<must>take a `rookery.vcs` checkpoint of the session's repository at the start and the end of every turn, named for the session and the turn, without failing or holding up the turn when a checkpoint cannot be taken</must>
+<then>a client sees what the session's files held before and after each turn</then>
+</rule>
+
+<rule id="session_checkpoints" refs={[system.runtime, durable_sessions]}>
+<must>answer `parrot.agents` `Sessions.checkpoints` with each turn's start and end commits, the turn's id, oldest first, and mark a checkpoint taken for a rewind with turn 0 and a rewind flag</must>
+</rule>
+
+<rule id="rewind_files" refs={[system.runtime, durable_sessions]}>
+<must>on `parrot.agents` `Sessions.rewind`, record a rewind checkpoint first, then put the session's files back to the start checkpoint of the turn named, or to a checkpoint it names from the list, leaving the conversation alone, and fail with `failed_precondition` while a turn runs and `not_found` when that turn or checkpoint isn't there</must>
+</rule>
+
+<rule id="remove_checkpoints" refs={[system.runtime, durable_sessions]}>
+<must>on `parrot.agents` `Sessions.remove`, delete the session's checkpoints as well, best effort</must>
+</rule>
+
 <rule id="configure_live_or_later" refs={[system.runtime, one_contract]}>
 <must>on `parrot.agents` `Sessions.configure`, apply a new model, effort or mode to the running CLI when the provider has the matching live feature, and at the CLI's next start when it hasn't</must>
 </rule>
