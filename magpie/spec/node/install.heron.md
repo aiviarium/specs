@@ -13,10 +13,21 @@ The Postgres the install runs in a container of its own for Magpie, unless the o
 database of their own.
 </term>
 
+<term id="light_install" aliases={["light mode", "light"]}>
+An install for one machine: Magpie keeps its records in a SQLite database under the data directory,
+`<data dir>/magpie.db`, and installs no database container.
+</term>
+
 <term id="backup_archive" aliases={["backup", "archive"]}>
 One file, `magpie-backup-\<UTC time>.tar.gz`, in the server's backups folder, `<data dir>/backups/`:
 a manifest, the database's dump, every blob and the sealing key.
 </term>
+
+<rule id="light_mode" refs="system.command_line">
+<when>the operator installs with `--light`</when>
+<must>use SQLite in a [light install](#node.install.light_install) and start no Postgres container, and let `magpie server status` say which database the server uses</must>
+<then>a laptop, a desktop or a single machine runs Magpie without Docker or a database server</then>
+</rule>
 
 <rule id="repeatable" refs="system.command_line">
 <must>give every step of the install a deadline and a message, and change nothing that's already set up when it runs again</must>
