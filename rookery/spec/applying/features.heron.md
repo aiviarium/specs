@@ -51,6 +51,11 @@ applied.
 <must>run each applied feature's [feature service](#applying.features.feature_service) as its chosen account (`agent` by default, or `root`) over standard input and output, publish each declared facet as `host.<id>.svc.<plugin>.<feature>.<name>` under the host's grants, forward every call with the caller's principal, groups and context as set by the hub, and allow the service to call the host's own facet over the same pipe as its account</must>
 </rule>
 
+<rule id="service_uses" refs="system.host_daemon">
+<must>offer a feature's service each facet of the hub that implements an interface its definition lists in `uses`, under the hub facet's own name, pass the service's calls on to the hub as the host's node with their deadline, credit and context, follow the hub's facets as they come and go, and offer nothing else of the hub</must>
+<then>a plugin's service can use the hub's other services, and only those its feature declares</then>
+</rule>
+
 <rule id="feature_service_environment" refs="system.host_daemon">
 <must>start each [feature service](#applying.features.feature_service) with `ROOKERY_FEATURE` set to `<plugin>/<feature>`, `ROOKERY_NODE` to the host's node and `ROOKERY_CONFIG` to the feature's config as one JSON object: a key for each field the last good apply recorded, with the profile's values and the defaults of the fields it left out, no key for an optional field without a value, and never a field marked secret</must>
 <then>one command serves every host, and a service reads what differs from its config</then>
