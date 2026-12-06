@@ -192,4 +192,6 @@ sessions and live conversations.
 <rule id="rewind_files" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer, on a user message of a session whose host keeps checkpoints, to rewind the session's files to before it after a confirmation, with an undo</must>
 <then>the conversation stays as it is</then>
+<rule id="start_machine_load" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>show each machine's CPU and memory use and its active sessions in the start dialog's machine picker, read while the dialog is open</must>
 </rule>
