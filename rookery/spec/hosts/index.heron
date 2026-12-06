@@ -2,6 +2,7 @@ include(
   "./hosts.heron.md",
   "./enrolment.heron.md",
   "./updates.heron.md",
+  "./queue.heron.md",
   "./remote_desktop.heron.md",
 )
 
