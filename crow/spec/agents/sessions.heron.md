@@ -175,6 +175,8 @@ sessions and live conversations.
 
 <rule id="cli_handoff" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>offer, for an idle Claude Code or Codex session, to continue it in its own CLI in a new terminal of the session, resumed on the same conversation, and show above the composer while that terminal runs</must>
+</rule>
+
 <rule id="project_scripts" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>keep named scripts per project, run one in a new terminal of the session from its Terminal tab, add, edit and remove them there, and run the ones marked for setup when a session starts in a new worktree</must>
 </rule>
