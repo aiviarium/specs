@@ -16,6 +16,10 @@ sessions and live conversations.
 <must>provide a New session dialog (opening at most once even when a sessions list renders in multiple panes) to pick machine, absolute folder path, ready agent provider, compatible model, effort, mode and an optional opening prompt, remembering last choices per device, defaulting to known project or machine folders, tagging project-started sessions with the project's label and opening the chat immediately</must>
 </rule>
 
+<rule id="agent_switcher" refs={[system.agents_ui, agents.agent_sessions]}>
+<must>open a switcher on Mod+J listing agent sessions in attention order (needs you, failed, working, unread, then newest) under Needs you, Working and Recent, at most 30, and open one with Enter or Mod+1 to Mod+9</must>
+</rule>
+
 <rule id="session_directory_and_actions" refs={[system.agents_ui, quiet_ui]}>
 <must>keep the sessions list live across machines via a reconnecting watch, mark only sessions that are active or waiting on a person (leaving idle sessions unmarked), and offer Rename, Stop and Remove in each session's menu</must>
 </rule>

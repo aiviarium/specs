@@ -11,7 +11,7 @@ edit modes) where pressing Escape closes only the newest layer.
 
 <rule id="fields_take_keys_first" refs={[system.shell, navigation.one_nav_tree]}>
 <while>focus is inside a text field, select control or rich editable surface</while>
-<must>leave typing, editing and navigation shortcuts (including Ctrl/Cmd+K, Ctrl/Cmd+B, Ctrl/Cmd+1 through 9, Ctrl/Cmd+[ and ], and Alt+arrows) to the field, keeping only Ctrl/Cmd+Shift+P active to open the command palette</must>
+<must>leave typing, editing and navigation shortcuts to the field, except a shell command whose binding opts into fields, such as Ctrl/Cmd+K for the palette</must>
 </rule>
 
 <rule id="claimed_events_ignored" refs={[system.shell, navigation.one_nav_tree]}>
@@ -25,6 +25,19 @@ edit modes) where pressing Escape closes only the newest layer.
 
 <rule id="standard_shell_shortcuts" refs={[system.shell, navigation.one_nav_tree]}>
 <must>bind Ctrl/Cmd+[ and ] (plus Alt+Left/Right and mouse back/forward buttons) to history, Ctrl/Cmd+1 through 9 to the current [level](#navigation.nodes.level)'s pages, Ctrl/Cmd+B and Ctrl/Cmd+Alt+B to toggle the left and right side bars, Ctrl/Cmd+Shift+P and Ctrl/Cmd+K to the palette, and workbench tab and group shortcuts (split, new tab, close tab, switch tab and focus group)</must>
+</rule>
+
+<rule id="keybindings_dispatch" refs={[system.shell, navigation.one_nav_tree]}>
+<must>dispatch each command's shortcut from one document listener in list order, skipping events content already claimed, an open layer or an input method composition; run a command in a text field only when it opts into fields, and let hub preference overrides replace or remove its binding</must>
+<then>the first matching command in list order runs</then>
+</rule>
+
+<rule id="shortcuts_page" refs={[system.shell, navigation.one_nav_tree]}>
+<must>offer a Keyboard shortcuts settings page grouping commands by their group, showing each binding as a chord chip that records the next chord (Escape cancels and Backspace removes it), with Reset to default and Remove shortcut, a search field, and a warning on a binding shared with another command</must>
+</rule>
+
+<rule id="shortcuts_sheet" refs={[system.shell, navigation.one_nav_tree]}>
+<must>offer a read-only Keyboard shortcuts sheet bound to Mod+/ with the same groups and bindings in two columns</must>
 </rule>
 
 <rule id="pane_scoped_find" refs={[system.shell, navigation.one_nav_tree]}>
