@@ -7,7 +7,7 @@ When an agent asks a person something, the turn waits, and the session's state i
 </rule>
 
 <rule id="answer_first_wins" refs={[system.runtime, steerable_turns]}>
-<must>take answers to a session one at a time, close a request with the first answer its agent takes, record who gave it, and fail a later answer with `aborted`</must>
+<must>on `parrot.agents` `Requests.answer`, take answers to a session one at a time, close a request with the first answer its agent takes, record who gave it, and fail a later answer with `aborted`</must>
 </rule>
 
 <rule id="answer_delivered" refs={[system.runtime, steerable_turns]}>
@@ -29,7 +29,7 @@ When an agent asks a person something, the turn waits, and the session's state i
 </rule>
 
 <rule id="open_requests_listed" refs={[system.runtime, steerable_turns]}>
-<must>list the open requests of every session, or of one, and show them to every watcher of the session</must>
+<must>answer `parrot.agents` `Requests.list` with the open requests of every session, or of one, and show them to every watcher of the session</must>
 <then>a client that joins late can still answer</then>
 </rule>
 

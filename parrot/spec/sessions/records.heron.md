@@ -4,11 +4,11 @@ Agent CLIs keep their own [records](#principles.record) of sessions, such as tra
 provider with the `attach` feature can read them.
 
 <rule id="discover_records" refs={[system.provider, durable_sessions]}>
-<must>list the records of every provider with the `attach` feature, newest first, with the provider's own id for it, the folder and title it has, when it last changed and the session it is attached as when it is attached, and narrow the list by provider, folder and a limit</must>
+<must>answer `parrot.agents` `Sessions.discover` with the records of every provider with the `attach` feature, newest first, with the provider's own id for it, the folder and title it has, when it last changed and the session it is attached as when it is attached, and narrow the list by provider, folder and a limit</must>
 </rule>
 
 <rule id="attach_a_record" refs={[system.provider, durable_sessions]}>
-<must>make a record a session whose origin is `external` and whose history is read from the record, marking those items with the source `transcript`, and answer the same session when the same record is attached again</must>
+<must>on `parrot.agents` `Sessions.attach`, make a record a session whose origin is `external` and whose history is read from the record, marking those items with the source `transcript`, and answer the same session when the same record is attached again</must>
 </rule>
 
 <rule id="follow_while_unowned" refs={[system.provider, durable_sessions]}>

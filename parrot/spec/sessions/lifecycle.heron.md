@@ -4,7 +4,7 @@ A [session](#principles.session) has an id, a provider, a [workspace](#principle
 title, labels, a state and the sequence number of its last change.
 
 <rule id="start_runs_the_cli" refs={[system.runtime, durable_sessions]}>
-<must>start the provider's CLI in the session's folder while it handles the call that starts the session, with the model, effort, mode, labels and first prompt the call gives, and fail the call and leave no session behind when the CLI can't start</must>
+<must>start the provider's CLI in the session's folder while it handles `parrot.agents` `Sessions.start`, with the model, effort, mode, labels and first prompt the call gives, and fail the call and leave no session behind when the CLI can't start</must>
 <then>a session that exists has had a CLI, and a client learns at once that a provider doesn't work</then>
 </rule>
 
@@ -26,11 +26,15 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="list_filters" refs={[system.runtime, durable_sessions]}>
-<must>list sessions newest change first, and narrow them by the folder they are in or under, by the checkout they belong to, by labels they all carry, by provider, by state and by a limit</must>
+<must>answer `parrot.agents` `Sessions.list` with sessions newest change first, and narrow them by the folder they are in or under, by the checkout they belong to, by labels they all carry, by provider, by state and by a limit</must>
+</rule>
+
+<rule id="session_get" refs={[system.runtime, durable_sessions]}>
+<must>answer `parrot.agents` `Sessions.get` with one session by its id, as it is now, and fail with `not_found` when no session has that id</must>
 </rule>
 
 <rule id="stop_keeps_history" refs={[system.runtime, durable_sessions]}>
-<must>end a stopped session's CLI and keep the session with its history, and start the CLI again when a prompt comes, resuming the provider's record where the provider can</must>
+<must>on `parrot.agents` `Sessions.stop`, end the session's CLI and keep the session with its history, and start the CLI again when a prompt comes, resuming the provider's record where the provider can</must>
 </rule>
 
 <rule id="clis_end_with_service" refs={[system.runtime, durable_sessions]}>
@@ -39,11 +43,11 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="remove_forgets" refs={[system.runtime, durable_sessions]}>
-<must>stop a removed session and forget it, and leave the provider's own record of it alone, so that nothing still under way, such as a refresh of its checkout, brings it back or announces it</must>
+<must>on `parrot.agents` `Sessions.remove`, stop the session and forget it, and leave the provider's own record of it alone, so that nothing still under way, such as a refresh of its checkout, brings it back or announces it</must>
 </rule>
 
 <rule id="configure_live_or_later" refs={[system.runtime, one_contract]}>
-<must>apply a new model, effort or mode to the running CLI when the provider has the matching live feature, and at the CLI's next start when it hasn't</must>
+<must>on `parrot.agents` `Sessions.configure`, apply a new model, effort or mode to the running CLI when the provider has the matching live feature, and at the CLI's next start when it hasn't</must>
 </rule>
 
 <rule id="ids_stay" refs={[system.runtime, durable_sessions]}>

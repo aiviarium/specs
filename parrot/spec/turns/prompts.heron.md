@@ -5,7 +5,7 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 
 <rule id="idle_prompt_starts_turn" refs={[system.runtime, steerable_turns]}>
 <while>a session has no turn running</while>
-<must>start a turn with every prompt, whatever its delivery</must>
+<must>on `parrot.agents` `Sessions.prompt`, start a turn with every prompt, whatever its delivery</must>
 </rule>
 
 <rule id="delivery_while_running" refs={[system.runtime, steerable_turns]}>
@@ -24,7 +24,7 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 </rule>
 
 <rule id="interrupt_pauses_queue" refs={[system.runtime, steerable_turns]}>
-<must>on an interrupt, interrupt the running turn and pause the queue, and let the next prompt join the end of the queue and resume it</must>
+<must>on `parrot.agents` `Sessions.interrupt`, interrupt the running turn and pause the queue, and let the next prompt join the end of the queue and resume it</must>
 <then>an interrupted person's pending messages don't start on their own</then>
 </rule>
 
@@ -34,11 +34,11 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 </rule>
 
 <rule id="resume_queue" refs={[system.runtime, steerable_turns]}>
-<must>run a paused queue on request: start the CLI again when it doesn't run, send the first prompt, and fail with `failed_precondition` when no prompt waits and with the reason when the agent does not take the prompt</must>
+<must>run a paused queue on request through `parrot.agents` `Sessions.resume`: start the CLI again when it doesn't run, send the first prompt, and fail with `failed_precondition` when no prompt waits and with the reason when the agent does not take the prompt</must>
 </rule>
 
 <rule id="unqueue" refs={[system.runtime, steerable_turns]}>
-<must>take a queued prompt out of the queue on request and mark its item `cancelled`, and fail with `failed_precondition` when the prompt was already sent</must>
+<must>on `parrot.agents` `Sessions.unqueue`, take a queued prompt out of the queue on request and mark its item `cancelled`, and fail with `failed_precondition` when the prompt was already sent</must>
 </rule>
 
 <rule id="queue_listed" refs={[system.runtime, steerable_turns]}>
@@ -46,16 +46,16 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 </rule>
 
 <rule id="edit_queued" refs={[system.runtime, steerable_turns]}>
-<must>replace the text, attachments and context of a queued prompt on request, keep its place and its item, and fail with `failed_precondition` when the prompt was already sent and with `not_found` when no such item exists</must>
+<must>on `parrot.agents` `Sessions.edit`, replace the text, attachments and context of a queued prompt on request, keep its place and its item, and fail with `failed_precondition` when the prompt was already sent and with `not_found` when no such item exists</must>
 </rule>
 
 <rule id="move_queued" refs={[system.runtime, steerable_turns]}>
-<must>put a queued prompt before another queued prompt, or at the end, on request, and fail with `invalid_argument` when the other prompt isn't in the queue or is the prompt itself</must>
+<must>on `parrot.agents` `Sessions.move`, put a queued prompt before another queued prompt, or at the end, on request, and fail with `invalid_argument` when the other prompt isn't in the queue or is the prompt itself</must>
 <then>a person orders what runs next without sending anything twice</then>
 </rule>
 
 <rule id="promote_queued" refs={[system.runtime, steerable_turns]}>
-<must>send a queued prompt now on request: as a steer of the running turn, or as the next turn, ahead of the rest of the queue, when none runs, and leave the rest of the queue as it was, paused or not</must>
+<must>on `parrot.agents` `Sessions.promote`, send a queued prompt now on request: as a steer of the running turn, or as the next turn, ahead of the rest of the queue, when none runs, and leave the rest of the queue as it was, paused or not</must>
 <then>a person who waited long enough can send what they queued, without interrupting the turn</then>
 </rule>
 
