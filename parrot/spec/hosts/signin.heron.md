@@ -108,3 +108,9 @@ a client, outside any session and without a terminal of the host, through the sa
 <must_not>read a CLI's credential file, token or keychain entry to learn who an account is</must_not>
 <instead>read the fields of the CLI's own status output, which carry no credential, and leave the owner as it was when the status reports none</instead>
 </rule>
+
+<rule id="sign_in_in_a_terminal" refs={[system.provider, runs_on_rookery_hosts]}>
+<while>the client says it can open a terminal on the host</while>
+<must>sign in to an account by giving the client the CLI's own login command to run in a terminal on the host, as the account the CLIs run as, and finish the sign-in when the CLI's own status reports an account signed in, without reading what the command prints</must>
+<then>the person deals with the CLI itself, and a change in what it prints breaks nothing</then>
+</rule>
