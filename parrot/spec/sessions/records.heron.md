@@ -24,3 +24,11 @@ provider with the `attach` feature can read them.
 <rule id="search_sessions" refs={[system.store, durable_sessions]}>
 <must>answer `parrot.agents` `Sessions.search` with the sessions whose title or item text has every word of the query, words matched by prefix and without regard to case, the best match first, each with the matching item and a passage of about twenty words around the match, after the query's provider, folder and label conditions</must>
 </rule>
+
+<rule id="usage_report" refs={[system.store, durable_sessions]}>
+<must>answer `parrot.agents` `Sessions.usage` with the turns that ended in the time given added up by hour or by day in UTC and by provider and model, the earliest period first, a cost only over turns that had one, and refuse an empty time or more than 2,000 periods</must>
+</rule>
+
+<rule id="turn_model" refs={[system.provider, durable_sessions]}>
+<must>record on each turn the model the session had when the turn started</must>
+</rule>
