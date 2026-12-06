@@ -15,7 +15,7 @@ its kinds of space and its settings.
 </term>
 
 <rule id="own_namespace" refs="system.server">
-<must>let a node declare the namespace of its own id (`node:<id>` declares `<id>`), let an administrator declare any namespace, and refuse the namespace `magpie` to everyone</must>
+<must>let a node declare the namespace of its own id with each `.` written `-` (`node:<id>` declares `<id>`, `node:host.0a1b` declares `host-0a1b`), let an administrator declare any namespace, and refuse the namespace `magpie` to everyone</must>
 </rule>
 
 <rule id="declare_as_a_whole" refs="system.server">
