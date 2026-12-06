@@ -28,6 +28,19 @@ sessions and live conversations.
 <must>draw a session's chat beside an inspector with Changes, Files and Terminal tabs when the host offers a checkout, version control and terminals, where Changes lists the working copy's files against HEAD with their kind and added and removed counts, reloading when a turn ends and on Refresh, Files lazily lists the checkout's folders and shows a chosen file read-only with a way to open it in the editor, and Terminal joins the session's terminal, and offer a page action that toggles the inspector</must>
 </rule>
 
+<rule id="changes_sources" refs={[system.agents_ui, quiet_ui]}>
+<must>let the Changes tab show the working copy's uncommitted changes or one of the last 20 commits of the current branch, picked from a select in its head, reading a commit's changes against its first parent</must>
+<then>the tab reloads after a turn ends only while it shows the uncommitted changes</then>
+</rule>
+
+<rule id="changes_viewed" refs={[system.agents_ui, quiet_ui]}>
+<must>offer Viewed on each changed file's header, folding a viewed file and counting viewed files in the tab's head, and keep the marks on the device per checkout and source, where a file whose patch changed since it was marked shows as not viewed again</must>
+</rule>
+
+<rule id="changes_filter" refs={[system.agents_ui, quiet_ui]}>
+<must>filter the Changes tab's files by a text that their path contains, ignoring case</must>
+</rule>
+
 <rule id="live_transcript_and_follow" refs={[system.agents_ui, agents.agent_sessions]}>
 <must>stream a session's turns, items and requests live (resuming from the last seen sequence number on reconnect), auto-following the bottom while the reader is near the end (pausing when scrolled up and resuming on returning to the bottom), and displaying agent errors when a stopped session failed</must>
 </rule>
