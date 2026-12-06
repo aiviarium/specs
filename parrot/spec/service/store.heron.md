@@ -49,6 +49,11 @@
 <then>a search reads the index, never decodes every session, and never finds text a session no longer has</then>
 </rule>
 
+<rule id="store_turn_usage" refs={[system.store, sessions.durable_sessions]}>
+<must>keep beside each turn the columns a usage report needs: when it ended, its provider and model, and its tokens and cost</must>
+<then>a report adds up turns in the database, without decoding them</then>
+</rule>
+
 <rule id="store_migrates" refs={[system.store, sessions.durable_sessions]}>
 <must>record the version of its schema in the database, and bring an older database to the current version when it opens it, in one transaction, before it serves</must>
 <then>an upgrade keeps every session, and a failed migration leaves the database as it was</then>
