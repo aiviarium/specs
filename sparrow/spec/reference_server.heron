@@ -1,9 +1,9 @@
 @display("Reference server")
 @icon("server")
 reference_server: section {
-  | **Design note, not part of the specification.** Snapshot of the draft design note, with the details and deviations of the Go implementation added in this copy; they are marked *(implementation)*. The live document is the source of truth.
+  | **The reference implementation, not the protocol.** What Sparrow's own programs do beyond the protocol: the details and deviations of the Go implementation are marked *(implementation)*, and the rules here bind the reference server and the `sparrow` command only.
   |
-  | The reference server is a Go program, `sparrow hub`, that implements the core protocol, the Hub Profile, the hub side of the Web Profile and `sparrow.hub.admin` v1. This note describes how it is built and configured. It is not part of the spec: another hub may make every choice here differently and still interoperate.
+  | The reference server is a Go program, `sparrow hub`, that implements the core protocol, the Hub Profile, the hub side of the Web Profile and `sparrow.hub.admin` v1. This section describes how it is built and configured. Another hub may make every choice here differently and still interoperate.
 
   @display("1. Layout")
   layout: guidance {
@@ -116,6 +116,97 @@ reference_server: section {
     | The same program is the client side for scripts and programs that do not link a Sparrow library. Client commands find the hub in `-hub` or `SPARROW_HUB` (its web address, or a session endpoint) and sign in with `-token`, `-key FILE` (key sign-in), or what `sparrow login URL` kept (OIDC, renewed before it runs out, or a token) in the user's config directory. `sparrow facets` and `sparrow describe FACET` show what the hub offers; `sparrow call FACET METHOD [JSON]` calls a method with the JSON form of package `value` (a stream input from standard input, one value per line; a stream output one line per item); `sparrow rpc` speaks JSON-RPC 2.0 on standard input and output over one session, with `<facet>/<method>` as the method.
     |
     | `sparrow node run node.json` is a node made of commands. The spec lists facets (named relative to the node ID), their types and methods; a method runs a command per call (JSON on standard input and output) or goes to a long-running worker over JSON lines. The node joins with a `sparrow://node` link (section 4b), so a container or service needs only the spec and the link. `sparrow node init` prints a starting spec, `sparrow node check` validates one.
+  }
+
+  @display("5b. Watch, listen and the gateway (implementation)")
+  watch_listen_gateway: section {
+    | What `sparrow watch`, the hub's `listen` addresses and the gateway do beyond the text above.
+
+    watch_hub: rule(parts.client) {
+      must {{ connect to the hub named by `-hub` or `SPARROW_HUB`, a web address or a session endpoint, through the Web Profile for a web address, and sign in with `-token`, `-key FILE` or the sign-in `sparrow login` kept }}
+    }
+
+    watch_events: rule(parts.client) {
+      must {{ print, once connected, one event for each facet in the session's schema in ascending order of name, then every change to that schema as it happens: a facet added or replaced, a facet removed, and new annotations with their epoch, naming a removed facet from the schema before the change }}
+    }
+
+    watch_text: rule(parts.client) {
+      must {{ print each event as one line: the time of day to the millisecond, then for a listed facet its name and version, a `+` before a facet added or replaced with its name and version, a `-` before a removed facet's name, `~ annotations (epoch N)` for new annotations, and `closed: reason` when the session ends }}
+    }
+
+    watch_json: rule(parts.client) {
+      must {{ with `-json`, print one JSON object per line instead, with the time, operation, facet, version, epoch and reason, leaving out the fields an event doesn't have }}
+    }
+
+    watch_ends: rule(parts.client) {
+      must {{ watch until the session ends, then print the reason as a closed event and exit with a failure, or until it is interrupted, and bound only the connection by `-timeout` }}
+    }
+
+    listen_one_port: rule(parts.hub) {
+      must {{ serve, at each address of `listen`, WebSocket, the Web Profile, the gateway when it is on, on TCP, and WebTransport on UDP, all at one port, also when the configured port is 0 }}
+    }
+
+    listen_host: rule(parts.hub) {
+      must {{ name each listener's URLs by its `host` and keep the port; when `host` is empty, by the address it listens on, or for a wildcard address by the first of `hosts`, or `127.0.0.1` }}
+    }
+
+    listen_sign_in: rule(parts.hub) {
+      must {{ refuse an anonymous session and an anonymous gateway call at a listener with `signIn`, and from a source address in `signInFrom` on any listener, while a session or call with a credential is served }}
+    }
+
+    addr_file: rule(parts.hub) {
+      must {{ write in `-addr-file`, once the listeners are open, the advertised endpoints at the top with the certificate hash and pin, and with `listen` each listener's WebTransport, WebSocket and Web Profile URLs under `listeners` in its order }}
+    }
+
+    advertised_endpoints: rule(parts.hub) {
+      must {{ advertise the endpoints of `publicUrl` when it is set, else the first listener's that is not on loopback, else the first listener's }}
+    }
+
+    gateway_path: rule(parts.hub) {
+      must {{ serve the gateway at `POST /sparrow/call/<facet>/<method>` on the TCP listeners when the Web Profile is on and `gateway.disabled` is not set, taking the facet's listed name (`<peer>/<name>` for an import) and the method as `method` or `Service.method` }}
+    }
+
+    gateway_refusals: rule(parts.hub) {
+      must {{ refuse any method but `POST` with `unimplemented` and `Allow: POST`, a path without both parts with `invalid_argument`, a content type that is neither absent nor `application/json`, `application/x-ndjson` or `text/plain` with `invalid_argument`, and a method that carries a byte stream or a half that ends without being a stream with `unimplemented` }}
+    }
+
+    gateway_sign_in: rule(parts.hub) {
+      must {{ sign a call in as the bearer's login when `Authorization: Bearer` is present, and otherwise run it as `anon:public` when anonymous calls are allowed and the listener does not require sign-in, refusing it with `unauthenticated` and `WWW-Authenticate: Bearer` otherwise, and refusing a token that does not authenticate with `unauthenticated` }}
+    }
+
+    gateway_anonymous_rate: rule(parts.hub) {
+      must {{ limit anonymous calls from one source to `anonymousRate` a minute, 60 by default, refuse the rest with `resource_exhausted` and `Retry-After: 1`, and take the source from the first entry of `X-Forwarded-For` with `trustForwarded` }}
+    }
+
+    gateway_body: rule(parts.hub) {
+      must {{ read a body of at most 1 MiB and end a call after 60 s, refusing a larger body with `message_too_large` }}
+    }
+
+    gateway_values: rule(parts.hub) {
+      must {{ take the input and give the output in the JSON form of the method's values, read a stream input as a JSON array or newline-delimited JSON, answer a stream output as `application/x-ndjson` with one item a line and a last `{"error": ...}` line when it fails after an item, and answer a notification with `202` and no body }}
+    }
+
+    gateway_facet: rule(parts.hub) {
+      must {{ answer a facet the caller's schema does not list with `not_found`, a method the facet does not have with `unimplemented`, and a session with no schema with `unavailable` }}
+    }
+
+    gateway_errors: rule(parts.hub) {
+      must {{ answer an error as `{"error": {"code", "message"}}`, the code in snake_case, with an HTTP status from the table below }}
+    }
+
+    | | Code                                                              | HTTP status |
+    | | ----------------------------------------------------------------- | ----------- |
+    | | `invalid_argument`, `out_of_range`, `schema_mismatch`              | 400         |
+    | | `unauthenticated`                                                  | 401         |
+    | | `permission_denied`                                                | 403         |
+    | | `not_found`, `unimplemented`                                       | 404         |
+    | | `already_exists`, `aborted`, `failed_precondition`                 | 409         |
+    | | `message_too_large`                                                | 413         |
+    | | `resource_exhausted`                                               | 429         |
+    | | `cancelled`                                                        | 499         |
+    | | `unavailable`, `not_ready`, `going_away`                           | 503         |
+    | | `deadline_exceeded`                                                | 504         |
+    | | any other code                                                     | 500         |
   }
 
   @display("6. Testing")

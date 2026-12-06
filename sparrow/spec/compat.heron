@@ -547,6 +547,11 @@ compat: feature(sparrow.self_describing) {
       lowercase hex SHA-256 of the raw [composite public key](#security.composite.composite_public_key).
     }}
 
+    release_checksums: rule(parts.owner) {
+      must {{ publish with every release a `SHA256SUMS` file with one line for each file it ships, giving its SHA-256 }}
+      then {{ a verifier checks every downloaded file against it, and the [release signature](#compat.signatures.release_signature) covers it }}
+    }
+
     sign_releases: rule(parts.owner) {
       should {{ publish a [release signature](#compat.signatures.release_signature) with every release, made by its build service with a [release key](#compat.signatures.release_key) that never leaves that service }}
     }
@@ -556,9 +561,28 @@ compat: feature(sparrow.self_describing) {
       then {{ a verifier that embeds the current and the next key keeps working while the key rotates }}
     }
 
+    release_key_list: rule(parts.client) {
+      must {{ keep the [release keys](#compat.signatures.release_key) it trusts in a list of its own build, one key a line as `mldsa65-ed25519 ` and the standard padded base64 of its raw [composite public key](#security.composite.composite_public_key), skipping blank lines and lines starting with `#`, and treat a malformed line as an error }}
+    }
+
+    key_rotation: rule(parts.owner) {
+      must {{ ship the next release key in the verifiers' builds a release before signing with it, sign with one key at a time, and remove the old key only once no supported verifier needs it }}
+      then {{ a verifier built before the rotation accepts the new key's signatures without an update }}
+    }
+
+    signature_algorithm: rule(parts.client) {
+      must {{ verify the signature as a [composite signature](#security.composite.composite_signature) of type `mldsa65-ed25519` with the context `aiviarium release SHA256SUMS` }}
+    }
+
+    signature_covers_sums: rule(parts.client) {
+      must {{ verify a release's signature over the exact bytes of its `SHA256SUMS`, and install a file only when its SHA-256 matches the line for it }}
+      then {{ a signature that verifies says nothing about a file whose digest differs }}
+    }
+
     bad_signature: rule(parts.client) {
-      when {{ a release has a signature that no key it trusts verifies, or that isn't of the form above }}
-      must {{ refuse to install any file of it }}
+      when {{ a release has a signature that no key it trusts verifies, that isn't of the form above, that is over other bytes than its `SHA256SUMS`, or that was made for another context }}
+      must {{ refuse to install any file of it, and report the failure rather than a warning }}
+      rationale {{ A signature that is there and fails is a mistake or an attack; only a release made before signing has none, and that is a warning. }}
     }
 
     missing_signature: rule(parts.client) {
